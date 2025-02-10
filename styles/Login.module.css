@@ -1,0 +1,77 @@
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: sans-serif;
+    
+  }
+  .login{
+    width: 440px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    flex-direction:  column;
+    justify-content: center;
+  }
+
+  .logo{
+    width: 34px;
+    height: 45px;
+  }
+  
+  .welcome{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+
+  .text{
+    margin: 20px 0;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: rgb(220, 220, 220);
+  }
+  
+  .form input {
+    width: 100%;
+    margin: 20px 0;
+    padding: 8px;
+    border: 2px solid #0499F5;
+    border-radius: 5px;
+  }
+  
+  .showpass{
+    position: absolute;
+    top: 496px;
+    right: 550px;
+  }
+
+  .loginButton{
+    width: 100%;
+    margin-top: 50px;
+  }
+
+  .loginButton button {
+    width: 100%;
+    padding: 8px;
+    background-color: #0499F5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .createAccount {
+    background-color: green;
+    color: white;
+    padding: 8px;
+    border: none;
+    cursor: pointer;
+  }
