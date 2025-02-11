@@ -4,28 +4,7 @@
 }
 
 .column{
-  height: 100vh;
   width: 20%;
-  display: flex;
-  gap: 50px;
-  flex-direction: column;
-  padding: 30px;
-}
-
-.logo{
-  display: flex;
-}
-
-.icon{
-  width: 24px;
-  height: 35px;
-  margin-top: 10px;
-}
-
-.navbar{
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
 }
 
 .dashboard{
