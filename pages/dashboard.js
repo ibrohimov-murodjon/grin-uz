@@ -1,7 +1,7 @@
 import styles from '../styles/Dashboard.module.css';
 import Image from 'next/image';
 import hello from '../public/hello.png';
-import compass from '../public/compass.png';
+import compass from '../public/compass.svg';
 import Column from '@/components/column';
 
 export default function Dashboard() {
@@ -20,9 +20,9 @@ export default function Dashboard() {
         </div>
         <div className={styles.progress}>
           <div className={styles.levels}>
-            <div className={styles.button}><Image src={compass}/>Beginner</div>
-            <div className={styles.button}><Image src={compass}/>Intermediate</div>
-            <div className={styles.button}><Image src={compass}/>Advanced</div>
+            <div className={styles.button}><div className={styles.icon}></div>Beginner</div>
+            <div className={styles.button}><div className={styles.icon}></div>Intermediate</div>
+            <div className={styles.button}><div className={styles.icon}></div>Advanced</div>
           </div>
       </div>
       <div className={styles.cards}>

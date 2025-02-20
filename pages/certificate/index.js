@@ -1,7 +1,7 @@
 import styles from '../../styles/certificate.module.css';
 import Column from '@/components/column';
 
-export default function Certificate() {
+function Certificate() {
     return(
         <div className={styles.certificate}>
             <div className={styles.column}>
@@ -13,3 +13,5 @@ export default function Certificate() {
         </div>
     )
 }
+
+export default Certificate;

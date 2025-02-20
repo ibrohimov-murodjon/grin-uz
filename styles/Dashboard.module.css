@@ -1,4 +1,5 @@
 .container{
+  height: 200vh;
   display: flex;
   font-family: sans-serif;
 }
@@ -23,16 +24,17 @@
   color: white;
   border-radius: 15px;
   display: flex;
-  gap: 300px;
+  justify-content: space-between;
 }
+
 .text{
   padding: 20px;
 }
 
 .hello{
-  margin-top: 20px;
-  width: 230px;
-  height: 280px;
+  margin: 5px 100px 0 0;
+  width: 250px;
+  height: 295px;
 }
 
 .meet h1{
@@ -45,8 +47,7 @@
   display: flex;
   gap: 46px;
 }
-
-.levels .button{
+ .button{
   width: 340px;
   height: 66px;
   border: 1px solid #57BBF8;
@@ -58,6 +59,12 @@
   background-color: white;
   padding-left: 20px;
   color: #57BBF8;
+  transition: 0.3s ease;
+}
+
+.button:hover{
+  background-color: #57BBF8;
+  color: white;
 }
 
 .cards{
@@ -72,4 +79,94 @@
   background-color: white;
   width: 336px;
   height: 200px;
+}
+
+.icon{
+  width: 21px;
+  height: 21px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('../public/compass.svg');
+  transition: background-image 0.3s ease;
+}
+
+.button:hover .icon {
+  background-image: url('../public/compass2.svg');
+}
+
+@media (max-width: 1484px){
+  .levels{
+    gap: 30px;
+  }
+  .cards{
+    justify-content: center;
+    gap: 30px;
+  }
+}
+
+@media (max-width:1015px){
+  .cards{
+    gap: 20px;
+  }
+}
+
+@media (max-width:1003px){
+  .cards{
+    gap: 15px;
+  }
+}
+
+@media (max-width: 997px){
+  .dashboard{
+    padding: 10px;
+  }
+}
+
+@media (max-width: 920px){
+  .hello{
+    margin: 5px 20px;
+  }
+}
+
+@media (max-width: 884px){
+  .cards{
+    gap: 10px;
+  }
+}
+
+@media (max-width: 830px){
+  .column{
+    width: 0;
+  }
+  .dashboard{
+    width: 100%;
+    padding: 20px;
+  }
+  .cards{
+    justify-content: center;
+  }
+}
+@media (max-width: 600px){
+  .levels{
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width:484px){
+  .text{
+    padding: 20px 0 20px 20px;
+  }
+}
+
+@media (max-width:453px){
+  .text{
+    padding: 20px 20px 20px 20px;
+  }
+  .hello{
+    display: none;
+  }
+  .meet{
+    height: 230px;
+  }
 }

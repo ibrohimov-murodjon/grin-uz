@@ -1,7 +1,7 @@
 import styles from '../../styles/courses.module.css';
 import Column from '@/components/column';
 
-export default function Courses() {
+function Courses() {
     return(
         <div className={styles.courses}>
             <div className={styles.column}>
@@ -13,3 +13,5 @@ export default function Courses() {
         </div>
     )
 }
+
+export default Courses;

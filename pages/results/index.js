@@ -1,7 +1,8 @@
 import styles from '../../styles/results.module.css';
 import Column from '@/components/column';
 
-export default function Results() {
+
+function Results() {
     return(
         <div className={styles.results}>
             <div className={styles.column}>
@@ -13,3 +14,5 @@ export default function Results() {
         </div>
     )
 }
+
+export default Results;

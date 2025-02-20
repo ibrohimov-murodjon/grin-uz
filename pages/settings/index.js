@@ -1,7 +1,7 @@
 import styles from '../../styles/settings.module.css';
 import Column from '@/components/column';
 
-export default function Settings() {
+function Settings() {
     return(
         <div className={styles.settings}>
             <div className={styles.column}>
@@ -13,3 +13,5 @@ export default function Settings() {
         </div>
     )
 }
+
+export default Settings;
