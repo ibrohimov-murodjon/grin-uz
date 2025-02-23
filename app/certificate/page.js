@@ -1,17 +1,15 @@
-import styles from '../../styles/settings.module.css';
+import styles from '../../styles/certificate.module.css';
 import Column from '@/components/column';
 
-function Settings() {
+export default function Certificate() {
     return(
-        <div className={styles.settings}>
+        <div className={styles.certificate}>
             <div className={styles.column}>
                 <Column/>
             </div>
             <div className={styles.container}>
-            <h1>Settings page</h1>
+            <h1>Certificate page</h1>
             </div>
         </div>
     )
 }
-
-export default Settings;

@@ -4,12 +4,8 @@
   font-family: sans-serif;
 }
 
-.column{
-  width: 20%;
-}
-
 .dashboard{
-  width: 80%;
+  margin-left: 300px;
   background-color: #F4F6F8;
   padding: 20px 30px 0 80px;
 }

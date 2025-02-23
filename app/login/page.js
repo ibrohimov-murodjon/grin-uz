@@ -1,8 +1,10 @@
+"use client";
+
 import { useState } from "react";
-import { useRouter } from "next/router";
-import styles from "../styles/Login.module.css";
+import { useRouter } from "next/navigation";
+import styles from '../../styles/Login.module.css';
 import Image from "next/image";
-import logo from "../public/logo.png";
+import logo from '../../public/logo.png';
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -12,7 +14,7 @@ export default function Login() {
   const handleLogin = (e) => {
     e.preventDefault();
     // Здесь можно добавить логику аутентификации
-    router.push("/dashboard");
+    router.push('/dashboard');
   };
 
   return (
