@@ -7,6 +7,11 @@
   transition: transform 0.3s ease-in-out;
 }
 
+.name{
+  text-decoration: none;
+  color: black;
+}
+
 .logo {
   display: flex;
   align-items: center;

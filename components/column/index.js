@@ -14,10 +14,12 @@ const Column = ({ isVisible }) => {
     return (
         <div className={styles.container}>
             <div className={`${styles.column} ${isVisible ? styles.visible : ''}`}>
+                <Link className={styles.name} href='/dashboard'>
                 <div className={styles.logo}>
                     <Image className={styles.icon} src={logo} alt="logo" />
                     <h1>rin.uz</h1>
                 </div>
+                </Link>
                 <div className={styles.navbar}>
                     <p><Image className={styles.navIcon} src={home} alt="home" /><Link className={styles.page} href='/dashboard'>Home</Link></p>
                     <p><Image className={styles.navIcon} src={book} alt="read" /><Link className={styles.page} href='/courses'>My courses</Link></p>
