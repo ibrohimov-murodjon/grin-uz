@@ -40,17 +40,6 @@ export default function Certificate() {
                     <div className={styles.cardHeader}>
                     <Image alt ='certificate' className={styles.cardImg} src={cardImg}/>
                     </div>
-                    <div className={styles.cardBody}><h2>Master English Grammar Advanced Level</h2></div>
-                    <div className={styles.cardButton}>
-                    <a className={styles.a}href="/anuha.pdf" download="anuha.pdf">
-                     <button className={styles.button}><Image alt = 'pdf' className={styles.pdfimg} src={pdfimg}/> Download Certificate</button>
-                    </a>
-                    </div>
-                </div>
-                <div className={styles.card}>
-                    <div className={styles.cardHeader}>
-                    <Image alt ='certificate' className={styles.cardImg} src={cardImg}/>
-                    </div>
                     <div className={styles.cardBody}><h2>English Pronunciation Masterclass</h2></div>
                     <div className={styles.cardButton}>
                     <a className={styles.a}href="/anuha.pdf" download="anuha.pdf">
