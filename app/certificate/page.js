@@ -31,7 +31,7 @@ export default function Certificate() {
                     </div>
                     <div className={styles.cardBody}><h2>Advanced English Fluency The Complete Guide</h2></div>
                     <div className={styles.cardButton}>
-                    <a className={styles.a}href="/anuha.pdf" download="anuha.pdf">
+                    <a className={styles.a} href="/anuha.pdf" download="anuha.pdf">
                      <button className={styles.button}><Image alt = 'pdf' className={styles.pdfimg} src={pdfimg}/> Download Certificate</button>
                     </a>
                     </div>

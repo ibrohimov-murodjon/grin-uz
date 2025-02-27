@@ -1,5 +1,5 @@
 .container{
-  height: 200vh;
+  height: 120vh;
   display: flex;
   font-family: sans-serif;
 }
@@ -7,7 +7,7 @@
 .dashboard{
   margin-left: 300px;
   background-color: #F4F6F8;
-  padding: 20px 30px 0 80px;
+  padding: 20px 65px 0 80px;
 }
 
 .meet{
@@ -33,9 +33,41 @@
   height: 295px;
 }
 
+.courses{
+  /* width: 1015px; */
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.allBtn{
+  width: 100px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-weight: 100;
+  color: #3287FE;
+}
+
 .meet h1{
   margin-bottom: 10px;
   font-size: 50px;
+}
+
+.dashBtn{
+  width: 173px;
+  margin-top: 20px;
+  height: 40px;
+  background-color: white;
+  border-radius: 4px;
+  color: #0499F5;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .levels{
@@ -67,14 +99,94 @@
   display: flex;
   flex-wrap: wrap;
   gap: 46px;
-  margin-top: 30px;
+  /* margin-top: 30px; */
 }
 
 .card{
-  border-radius: 15px;
+  border-radius: 12px;
   background-color: white;
-  width: 336px;
-  height: 200px;
+  width: 325px;
+  height: 414px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;  
+}
+
+.buttons{
+  width: 293px;
+  height: 24px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.lessons{
+  width: 91px;
+  height: 24px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #B1DFFC;
+  color: #57BBF8;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.time{
+  width: 78px;
+  height: 24px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #B1DFFC;
+  color: #57BBF8;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.level{
+  width: 91px;
+  height: 24px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #B1DFFC;
+  color: #57BBF8;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.title{
+  width: 100%;
+  margin-left: 50px;
+  font-weight: 700;
+}
+
+.person{
+  width: 96px;
+  height: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  margin-right: 180px;
+}
+
+.cardBtn{
+  width: 293px;
+  height: 32px;
+  background-color: #0499F5;
+  color: white;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.cardImg{
+  width: 293px;
+  height: 180px;
 }
 
 .icon{
