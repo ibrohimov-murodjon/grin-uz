@@ -1,4 +1,6 @@
-import React from 'react';
+'use client'
+
+import React, { useState } from 'react';
 import styles from '../../styles/column.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -9,27 +11,46 @@ import mail from '../../public/mail.svg';
 import certificate from '../../public/certificate.svg';
 import setting from '../../public/setting.svg';
 
-const Column = ({ isVisible }) => {
+const Column = () => {
+    const [isVisible, setIsVisible] = useState(false); // Состояние для управления видимостью
+
+    const toggleVisibility = () => {
+        setIsVisible(!isVisible); // Переключаем состояние
+    };
 
     return (
-        <div className={styles.container}>
-            <div className={`${styles.column} ${isVisible ? styles.visible : ''}`}>
-                <Link className={styles.name} href='/dashboard'>
-                <div className={styles.logo}>
-                    <Image className={styles.icon} src={logo} alt="logo" />
-                    <h1>rin.uz</h1>
-                </div>
-                </Link>
-                <div className={styles.navbar}>
-                    <p><Image className={styles.navIcon} src={home} alt="home" /><Link className={styles.page} href='/dashboard'>Home</Link></p>
-                    <p><Image className={styles.navIcon} src={book} alt="read" /><Link className={styles.page} href='/courses'>My courses</Link></p>
-                    <p><Image className={styles.navIcon} src={mail} alt="mail" /><Link className={styles.page} href='/results'>Results</Link></p>
-                    <p><Image className={styles.navIcon} src={certificate} alt="file" /><Link className={styles.page} href='/certificate'>Certificate</Link></p>
-                    <p><Image className={styles.navIcon} src={setting} alt="setting" /><Link className={styles.page} href='/settings'>Settings</Link></p>
+        <>
+            <div className={styles.header}>
+            <button onClick={toggleVisibility} className={styles.toggleButton}>
+                <Image
+                    src={isVisible ? '/close.svg' : '/menu.svg'}
+                    alt={isVisible ? 'Close' : 'Menu'}
+                    width={24}
+                    height={24}
+                />
+            </button>
+
+            </div>
+            {/* Основной контейнер с классом, зависящим от состояния */}
+            <div className={`${styles.container} ${isVisible ? styles.visible : styles.hidden}`}>
+                <div className={styles.column}>
+                    <Link className={styles.name} href='/dashboard'>
+                        <div className={styles.logo}>
+                            <Image className={styles.icon} src={logo} alt="logo" />
+                            <h1>rin.uz</h1>
+                        </div>
+                    </Link>
+                    <div className={styles.navbar}>
+                        <p><Image className={styles.navIcon} src={home} alt="home" /><Link className={styles.page} href='/dashboard'>Home</Link></p>
+                        <p><Image className={styles.navIcon} src={book} alt="read" /><Link className={styles.page} href='/courses'>My courses</Link></p>
+                        <p><Image className={styles.navIcon} src={mail} alt="mail" /><Link className={styles.page} href='/results'>Results</Link></p>
+                        <p><Image className={styles.navIcon} src={certificate} alt="file" /><Link className={styles.page} href='/certificate'>Certificate</Link></p>
+                        <p><Image className={styles.navIcon} src={setting} alt="setting" /><Link className={styles.page} href='/settings'>Settings</Link></p>
+                    </div>
                 </div>
             </div>
-        </div>
+        </>
     );
-}
+};
 
 export default Column;

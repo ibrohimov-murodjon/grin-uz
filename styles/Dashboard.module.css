@@ -5,7 +5,7 @@
 }
 
 .dashboard{
-  margin-left: 300px;
+  width: 100%;
   background-color: #F4F6F8;
   padding: 20px 65px 0 80px;
 }
@@ -34,7 +34,6 @@
 }
 
 .courses{
-  /* width: 1015px; */
   height: 40px;
   display: flex;
   align-items: center;
@@ -99,7 +98,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 46px;
-  /* margin-top: 30px; */
 }
 
 .card{
@@ -176,12 +174,16 @@
   width: 293px;
   height: 32px;
   background-color: #0499F5;
-  color: white;
   font-size: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 4px;
+}
+
+.join{
+  color: white;
+  text-decoration: none;
 }
 
 .cardImg{
@@ -243,6 +245,9 @@
 }
 
 @media (max-width: 830px){
+  .container{
+    display: block;
+  }
   .column{
     width: 0;
   }

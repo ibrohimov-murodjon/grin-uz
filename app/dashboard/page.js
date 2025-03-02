@@ -10,6 +10,7 @@ import person from '../../public/person.svg';
 import book from '../../public/book.svg';
 import kid from '../../public/kid.svg';
 import arrow from '../../public/arrow.svg';
+import Link from 'next/link';
 
 export default function Dashboard() {
   return (
@@ -20,19 +21,9 @@ export default function Dashboard() {
           <div className={styles.text}>
           <h1>Hello, John</h1>
           <p>Welcome to your personal account - learn, track your progress <br/> and reach new heights in English with Grin.uz!</p>
-          <div className={styles.dashBtn}>
-            <p>See other courses</p>
-          </div>
           </div>
           <Image alt='hello' className={styles.hello} src={hello} />
         </div>
-        {/* <div className={styles.progress}>
-          <div className={styles.levels}>
-            <div className={styles.button}><div className={styles.icon}></div>Beginner</div>
-            <div className={styles.button}><div className={styles.icon}></div>Intermediate</div>
-            <div className={styles.button}><div className={styles.icon}></div>Advanced</div>
-          </div>
-      </div> */}
       <div className={styles.courses}>
         <p>English courses and programmes</p>
         <div className={styles.allBtn}>
@@ -65,7 +56,7 @@ export default function Dashboard() {
             <p>Mr Samira</p>
           </div>
           <div className={styles.cardBtn}>
-            <p>Join Now</p>
+            <Link className={styles.join} href='/courses'>Join Now</Link>
           </div>
         </div>
         <div className={styles.card}>
@@ -92,7 +83,7 @@ export default function Dashboard() {
             <p>Mr Samira</p>
           </div>
           <div className={styles.cardBtn}>
-            <p>Join Now</p>
+          <Link className={styles.join} href='/courses'>Join Now</Link>
           </div>
         </div>
         <div className={styles.card}>
@@ -119,7 +110,7 @@ export default function Dashboard() {
             <p>Mr Samira</p>
           </div>
           <div className={styles.cardBtn}>
-            <p>Join Now</p>
+          <Link className={styles.join} href='/courses'>Join Now</Link>
           </div>
         </div>
       </div>
