@@ -1,4 +1,5 @@
 import styles from '../../styles/Dashboard.module.css';
+import Link from 'next/link';
 import Image from 'next/image';
 import hello from '../../public/hello.png';
 import Column from '@/components/column';
@@ -20,19 +21,10 @@ export default function Dashboard() {
           <div className={styles.text}>
           <h1>Hello, John</h1>
           <p>Welcome to your personal account - learn, track your progress <br/> and reach new heights in English with Grin.uz!</p>
-          <div className={styles.dashBtn}>
-            <p>See other courses</p>
-          </div>
+          
           </div>
           <Image alt='hello' className={styles.hello} src={hello} />
         </div>
-        {/* <div className={styles.progress}>
-          <div className={styles.levels}>
-            <div className={styles.button}><div className={styles.icon}></div>Beginner</div>
-            <div className={styles.button}><div className={styles.icon}></div>Intermediate</div>
-            <div className={styles.button}><div className={styles.icon}></div>Advanced</div>
-          </div>
-      </div> */}
       <div className={styles.courses}>
         <p>English courses and programmes</p>
         <div className={styles.allBtn}>
@@ -64,9 +56,9 @@ export default function Dashboard() {
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <div className={styles.cardBtn}>
-            <p>Join Now</p>
-          </div>
+          
+           <Link href='/courses'><button className={styles.cardBtn}>Join Now</button></Link>
+          
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={book}></Image>
@@ -91,9 +83,7 @@ export default function Dashboard() {
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <div className={styles.cardBtn}>
-            <p>Join Now</p>
-          </div>
+          <Link href='/courses'><button className={styles.cardBtn}>Join Now</button></Link>
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={kid}></Image>
@@ -118,9 +108,7 @@ export default function Dashboard() {
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <div className={styles.cardBtn}>
-            <p>Join Now</p>
-          </div>
+          <Link href='/courses' className={styles.cardBtn}>  Join now  </Link>
         </div>
       </div>
       </div>
