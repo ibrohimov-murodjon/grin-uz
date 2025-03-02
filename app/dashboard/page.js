@@ -1,4 +1,5 @@
 import styles from '../../styles/Dashboard.module.css';
+import Link from 'next/link';
 import Image from 'next/image';
 import hello from '../../public/hello.png';
 import Column from '@/components/column';
@@ -56,9 +57,8 @@ export default function Dashboard() {
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <div className={styles.cardBtn}>
-            <Link className={styles.join} href='/courses'>Join Now</Link>
-          </div>
+          
+           <Link href='/courses'><button className={styles.cardBtn}>Join Now</button></Link>
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={book}></Image>
@@ -83,9 +83,7 @@ export default function Dashboard() {
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <div className={styles.cardBtn}>
-          <Link className={styles.join} href='/courses'>Join Now</Link>
-          </div>
+          <Link href='/courses'><button className={styles.cardBtn}>Join Now</button></Link>
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={kid}></Image>
@@ -110,9 +108,7 @@ export default function Dashboard() {
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <div className={styles.cardBtn}>
-          <Link className={styles.join} href='/courses'>Join Now</Link>
-          </div>
+          <Link href='/courses' className={styles.cardBtn}>  Join now  </Link>
         </div>
       </div>
       </div>
