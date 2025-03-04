@@ -11,7 +11,7 @@ import person from '../../public/person.svg';
 import book from '../../public/book.svg';
 import kid from '../../public/kid.svg';
 import arrow from '../../public/arrow.svg';
-import Link from 'next/link';
+// import Link from 'next/link';
 
 export default function Dashboard() {
   
