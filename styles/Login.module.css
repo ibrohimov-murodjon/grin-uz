@@ -75,3 +75,20 @@
     border: none;
     cursor: pointer;
   }
+  @media (max-width:400px){
+    .form{
+      width: 300px;
+      
+    }
+    .loginButton{
+      margin-left: 10px;
+    }
+    .welcome p{
+      text-align: center;
+    }
+  }
+  @media (max-width:640px){
+    .loginButton{
+      margin-left: 10px;
+    }
+  }
