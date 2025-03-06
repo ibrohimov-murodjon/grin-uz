@@ -58,7 +58,7 @@ export default function Dashboard() {
             <p>Mr Samira</p>
           </div>
           
-           <Link href='/courses'><button className={styles.cardBtn}>Join Now</button></Link>
+          <Link href='/courses' className={styles.cardBtn}>  Join now  </Link>
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={book}></Image>
@@ -83,7 +83,7 @@ export default function Dashboard() {
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <Link href='/courses'><button className={styles.cardBtn}>Join Now</button></Link>
+          <Link href='/courses' className={styles.cardBtn}>  Join now  </Link>
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={kid}></Image>

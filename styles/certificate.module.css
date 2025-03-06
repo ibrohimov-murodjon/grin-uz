@@ -10,7 +10,7 @@
 .container{
     background-color: #F4F6F8;
     padding: 20px 30px 0 80px;
-    height: 100vh;
+    height: auto
 }
 .card{
     background-color: white;
