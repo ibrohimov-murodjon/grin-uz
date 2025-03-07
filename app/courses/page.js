@@ -12,28 +12,28 @@ export default function Courses() {
                 <h1>Courses page</h1>
                 <div className={styles.cardsContainer}>
                     <div className={styles.card}>
-                        <Image src="/english.png" alt="English Course" width={116} height={106} />
+                        <div className={styles.box}><Image src="/english.svg" alt="English Course" width={116} height={106} /></div>
                         <div className={styles.info}>
                             <h2>The English Master Course:</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
                         </div>
                     </div>
                     <div className={styles.card}>
-                    <Image src="/book.png" alt="English Course" width={116} height={106} />
+                        <div className={styles.box}><Image src="/book.svg" alt="English Course" width={116} height={106} /></div>
                     <div className={styles.info}>
                             <h2>The English Master Course:</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
                         </div>
                     </div>
                     <div className={styles.card}>
-                    <Image src="/child.png" alt="English Course" width={116} height={106} />
+                        <div className={styles.box}><Image src="/child.svg" alt="English Course" width={116} height={106} /></div>
                     <div className={styles.info}>
                             <h2>The English Master Course:</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
                         </div>
                     </div>
                     <div className={styles.card}>
-                    <Image src="/women.png" alt="English Course" width={116} height={106} />
+                        <div className={styles.box}><Image src="/women.svg" alt="English Course" width={116} height={106} /></div>
                     <div className={styles.info}>
                             <h2>The English Master Course:</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>

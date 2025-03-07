@@ -36,3 +36,15 @@
     transform: scale(1.03);
 }
 
+@media(max-width: 769px){
+    .card{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+    .box img {
+        width: 250px;
+        height: auto;
+      }
+
+}
