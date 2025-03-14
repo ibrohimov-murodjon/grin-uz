@@ -9,7 +9,9 @@ import logo from '../../public/logo.png';
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
   const router = useRouter();
+  
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -26,6 +28,13 @@ export default function Login() {
     <p>Great to have you back, let's get back to our studies.</p>
   </div>
   <form id="loginForm" className={styles.form} onSubmit={handleLogin}>
+  <input
+      type="name"
+      placeholder="Name"
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      required
+    />
     <input
       type="email"
       placeholder="Email"

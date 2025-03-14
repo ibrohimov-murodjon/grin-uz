@@ -11,6 +11,7 @@ import person from '../../public/person.svg';
 import book from '../../public/book.svg';
 import kid from '../../public/kid.svg';
 import arrow from '../../public/arrow.svg';
+import Profile from '../../components/Profile/profile'
 // import Link from 'next/link';
 
 export default function Dashboard() {
@@ -18,6 +19,7 @@ export default function Dashboard() {
   return (
     <div className={styles.container}>
       <Column/>
+      <Profile/>
       <div className={styles.dashboard}>
         <div className={styles.meet}>
           <div className={styles.text}>
