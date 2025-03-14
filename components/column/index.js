@@ -12,15 +12,21 @@ import certificate from '../../public/certificate.svg';
 import setting from '../../public/setting.svg';
 
 const Column = () => {
-    const [isVisible, setIsVisible] = useState(false); // Состояние для управления видимостью
+    const [isVisible, setIsVisible] = useState(false);
 
     const toggleVisibility = () => {
-        setIsVisible(!isVisible); // Переключаем состояние
+        setIsVisible(!isVisible);
     };
 
     return (
         <>
             <div className={styles.header}>
+            <Link className={styles.name} href='/dashboard'>
+                        <div className={styles.logo}>
+                            <Image className={styles.icon} src={logo} alt="logo" />
+                            <h1>rin.uz</h1>
+                        </div>
+                    </Link>
             <button onClick={toggleVisibility} className={styles.toggleButton}>
                 <Image
                     src={isVisible ? '/close.svg' : '/menu.svg'}
@@ -29,9 +35,7 @@ const Column = () => {
                     height={24}
                 />
             </button>
-
             </div>
-            {/* Основной контейнер с классом, зависящим от состояния */}
             <div className={`${styles.container} ${isVisible ? styles.visible : styles.hidden}`}>
                 <div className={styles.column}>
                     <Link className={styles.name} href='/dashboard'>
