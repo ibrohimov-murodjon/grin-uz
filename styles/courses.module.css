@@ -3,6 +3,13 @@
     font-family: sans-serif;
 }
 
+<<<<<<< HEAD
+=======
+.column{
+    width: 20%;
+}
+
+>>>>>>> feca3fa (four changes)
 .container{
     width: 100%;
     background-color: #F4F6F8;
@@ -25,6 +32,8 @@
 .card {
     display: flex;
     background-color: white;
+    text-decoration: none;
+    color: inherit;
     gap: 20px;
     padding: 10px;
     border-radius: 10px;
