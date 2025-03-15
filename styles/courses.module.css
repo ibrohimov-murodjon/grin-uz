@@ -4,7 +4,7 @@
 }
 
 .column{
-    width: 22%;
+    width: 20%;
 }
 
 .container{
@@ -24,6 +24,8 @@
 .card {
     display: flex;
     background-color: white;
+    text-decoration: none;
+    color: inherit;
     gap: 20px;
     padding: 10px;
     border-radius: 10px;

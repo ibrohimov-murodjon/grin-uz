@@ -18,7 +18,7 @@ export default function Dashboard() {
   return (
     <div className={styles.container}>
       <Column/>
-      <div className={styles.dashboard}>
+      <div className={styles.dashboard}> 
         <div className={styles.meet}>
           <div className={styles.text}>
           <h1>Hello, John</h1>

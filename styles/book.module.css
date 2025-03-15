@@ -1,0 +1,167 @@
+.BookCourse{
+    display: flex;
+    font-family: sans-serif;
+}
+
+.container {
+    width: 100%;
+    background-color: #F4F6F8;
+    
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+.lessons{
+    width: 91px;
+    height: 24px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #B1DFFC;
+    color: #57BBF8;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+.time{
+    width: 78px;
+    height: 24px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #B1DFFC;
+    color: #57BBF8;
+    border-radius: 4px;
+    font-size: 15px;
+}
+.level{
+    width: 91px;
+    height: 24px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #B1DFFC;
+    color: #57BBF8;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+.video {
+    padding: 50px 100px;
+}
+.steps {
+    width: 1014px;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 25px;
+}
+.stepOne {
+    width: 133px;
+    height: 40px;
+    padding: 8px;
+    background-color: #F4F6F8;
+    color: #0499F5;
+    border: none;
+    border-radius: 5px;
+    border: solid rgb(77, 172, 250);
+    cursor: pointer;
+} 
+.step {
+    width: 133px;
+    height: 40px;
+    padding: 8px;
+    background-color: #0499F5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+} 
+.section {
+    width: 1100px;
+    padding-left: 60px;
+}
+.getting {
+
+    display: flex;
+    justify-content: space-between;
+}
+.info {
+    
+    padding: 30px;
+}
+.getting a {
+    font-size: 20px;
+    text-decoration: none;
+    color: #0499F5;
+}
+.line {
+    width: 1000px;
+    height: 4px;
+    background-color: black;
+}
+.span {
+    font-size: 24px;
+}
+@media(max-width: 1200px) {
+    .container {
+        width: 100%;
+    }
+    .video iframe {
+        width: 100%;
+        height: 400px;
+    }
+    .steps {
+        width: 100%;
+    }
+    .section {
+        width: 750px;
+        padding: 10px;
+        
+    }
+    .sections {
+        padding: 10px;
+    }
+}
+
+@media(max-width: 830px) {
+    .video {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .section {
+        width: 100%;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+    }
+}
+
+@media(max-width: 620px) {
+    
+    .video iframe {
+        padding: 10px;
+        height: 260px;
+    }
+    
+}
+
+@media(max-width: 430px) {
+    
+    .video iframe {
+        width: 300px;
+        height: 190px;
+    }
+    /* .steps {
+        width: 360px;
+    } */
+    .stepOne {
+        width: 100px;
+    }
+    .step {
+        width: 100px;
+    }
+}
