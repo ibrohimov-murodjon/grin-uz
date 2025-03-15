@@ -2,15 +2,10 @@
     display: flex;
     font-family: sans-serif;
 }
-
-.column{
-    width: 20%;
-}
-
 .container{
+    width: 100%;
     background-color: #F4F6F8;
     padding: 20px 30px 0 80px;
-    height: auto
 }
 .card{
     background-color: white;
@@ -56,5 +51,8 @@
     display: flex;
     gap: 20px;
 }
-
-
+@media(max-width:830px){
+    .certificate{
+        display: block;
+    }
+}

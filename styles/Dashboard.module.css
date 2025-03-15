@@ -1,5 +1,5 @@
 .container{
-  height: 120vh;
+  width: 100%;
   display: flex;
   font-family: sans-serif;
 }
@@ -86,7 +86,7 @@
 .cards{
   display: flex;
   flex-wrap: wrap;
-  gap: 46px;
+  justify-content: space-between;
 }
 
 .card{
@@ -212,13 +212,13 @@
 }
 
 
-@media (max-width: 1484px){
+@media (max-width: 1433px){
   .levels{
     gap: 30px;
   }
   .cards{
     justify-content: center;
-    gap: 30px;
+    gap: 25px;
   }
 }
 
@@ -238,11 +238,17 @@
   .dashboard{
     padding: 10px;
   }
+  .cards{
+    justify-content: space-between;
+  }
 }
 
 @media (max-width: 920px){
   .hello{
     margin: 5px 20px;
+  }
+  .cards{
+    justify-content: space-around;
   }
 }
 
@@ -255,9 +261,6 @@
 @media (max-width: 830px){
   .container{
     display: block;
-  }
-  .column{
-    width: 0;
   }
   .dashboard{
     width: 100%;
@@ -283,22 +286,16 @@
 
 @media (max-width:640px){
   .text{
-    padding: 20px 20px 20px 20px;
-    font-size: 15px;
+    padding: 20px;
+    font-size: 20px;
   }
   .hello{
     display: none;
   }
   .meet{
-    height: 230px;
-    width: 330px;
-    margin-left: 85px;
-  }
-  .courses{
-    margin-left: 85px;
-  }
-  .allBtn{
-    margin-right: 20px;
+    height: 200px;
+    /* width: 330px; */
+    /* margin-left: 85px; */
   }
   .text h1{
     font-size: 35px;
@@ -318,13 +315,15 @@
   .meet{
     height: 230px;
     width: 330px;
-    margin-left: 50px;
   }
   .courses{
-    margin-left: 60px;
+    font-size: 12px;
+    justify-content: flex-start;
   }
-  .allBtn{
-    margin-right: 50px;
+  .dashboard{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 }
 @media (max-width:400px){
@@ -345,6 +344,7 @@
   }
   .courses{
     margin-left: 60px;
+    justify-content: flex-start;
   }
   .allBtn{
     margin-right: 50px;

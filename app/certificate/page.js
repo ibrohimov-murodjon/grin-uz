@@ -8,9 +8,7 @@ import pdfimg from '../../public/pdf.png'
 export default function Certificate() {
     return(
         <div className={styles.certificate}>
-            <div className={styles.column}>
                 <Column/>
-            </div>
             <div className={styles.container}>
             <h1>Certificate received</h1>
             <div className={styles.row}>

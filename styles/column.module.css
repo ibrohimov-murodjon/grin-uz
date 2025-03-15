@@ -73,32 +73,33 @@
   }
 
   .header{
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .hidden {
-    transform: translateX(-100%); /* Скрываем за пределами экрана */
+    transform: translateY(-100%);
   }
   
   .visible {
-    transform: translateX(0); /* Показываем */
+    transform: translateX(0);
   }
 
-  .column {
-      gap: 25px;
+  .column{
+    gap: 25px;
   }
 
   .toggleButton {
-      top: 10px;
-      left: 10px;
       position: fixed;
-      top: 20px;
+      top: 15px;
       left: 20px;
       z-index: 1001;
       padding: 10px;
-      background-color: white;
+      background-color: rgb(255, 255, 255);
       color: white;
       border: none;
       border-radius: 5px;
+      box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
   }    
 }

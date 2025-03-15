@@ -2,7 +2,7 @@ import styles from '../../styles/Dashboard.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
 import hello from '../../public/hello.png';
-import Column from '@/components/column';
+
 import beginner from '../../public/beginner.svg';
 import copy from '../../public/copy.svg';
 import time from '../../public/time.svg';
@@ -11,15 +11,14 @@ import person from '../../public/person.svg';
 import book from '../../public/book.svg';
 import kid from '../../public/kid.svg';
 import arrow from '../../public/arrow.svg';
-import Profile from '../../components/Profile/profile'
-// import Link from 'next/link';
+import Column from '../../components/column';
+
 
 export default function Dashboard() {
   
   return (
     <div className={styles.container}>
       <Column/>
-      <Profile/>
       <div className={styles.dashboard}>
         <div className={styles.meet}>
           <div className={styles.text}>
@@ -60,7 +59,7 @@ export default function Dashboard() {
             <p>Mr Samira</p>
           </div>
           
-          <Link href='/courses' className={styles.cardBtn}>  Join now  </Link>
+          <Link href='/courses' className={styles.cardBtn}>Join now</Link>
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={book}></Image>

@@ -1,11 +1,16 @@
 "use client";
 
 import { useProfile } from "../../app/context/ProfileContext";
+import { usePathname } from "next/navigation"; 
 import Image from "next/image";
 import styles from "../../styles/Header.module.css";
 
-export default function Profile() {
+export default function Header() {
   const { profileImage } = useProfile();
+  const pathname = usePathname(); 
+
+
+  if (pathname === '/login') return null;
 
   return (
     <div className={styles.profile}>
