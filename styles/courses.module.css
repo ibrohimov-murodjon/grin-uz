@@ -3,13 +3,10 @@
     font-family: sans-serif;
 }
 
-<<<<<<< HEAD
-=======
+
 .column{
     width: 20%;
 }
-
->>>>>>> feca3fa (four changes)
 .container{
     width: 100%;
     background-color: #F4F6F8;
@@ -64,6 +61,7 @@
     .card{
         width: 300px;
         display: block;
+        text-align: center;
     }   
     .image{
         width: 100%;
