@@ -1,10 +1,13 @@
 import styles from '../../styles/courses.module.css';
 import Column from '@/components/column';
+
 import Image from 'next/image';
 import beginner from '../../public/courses/beginner.svg';
 import book from '../../public/courses/book.svg';
 import kid from '../../public/courses/kid.svg';
 import teacher from '../../public/courses/teacher.svg';
+import Link from 'next/link';
+
 
 export default function Courses() {
     return (
@@ -13,34 +16,35 @@ export default function Courses() {
             <div className={styles.container}>
                 <h1>Courses</h1>
                 <div className={styles.cardsContainer}>
-                    <div className={styles.card}>
+                    <Link href='/english' className={styles.card}>
                         <Image className={styles.image} src={beginner} alt="English Course" width={116} height={106} />
                         <div className={styles.info}>
                             <h2>English Master Course</h2>
                             <p>Learn grammar, pronunciation, and writing skills.</p>
                         </div>
-                    </div>
-                    <div className={styles.card}>
+                    </Link>
+                    <Link href='/book' className={styles.card}>
                     <Image className={styles.image} src={book} alt="English Course" width={116} height={106} />
                     <div className={styles.info}>
-                            <h2>The English Master Course:</h2>
+                            <h2>Elementary</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
                         </div>
-                    </div>
-                    <div className={styles.card}>
+                    </Link>
+                    <Link href='/child' className={styles.card}>
                     <Image className={styles.image} src={kid} alt="English Course" width={116} height={106} />
                     <div className={styles.info}>
-                            <h2>The English Master Course:</h2>
+                            <h2>Pre-intermediate</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
                         </div>
-                    </div>
-                    <div className={styles.card}>
+                    </Link>
+                    <Link href='/women' className={styles.card}>
                     <Image className={styles.image} src={teacher} alt="English Course" width={116} height={106} />
                     <div className={styles.info}>
-                            <h2>The English Master Course:</h2>
+                            <h2>Intermediate</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
                         </div>
-                    </div>
+                    </Link>
+
                 </div>
             </div>
         </div>

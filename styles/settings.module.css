@@ -2,8 +2,65 @@
     display: flex;
     font-family: sans-serif;
 }
+
+.column{
+    width: 20%;
+}
+
 .container{
-    width: 100%;
+    width: 80%;
+    height: 100vh;
     background-color: #F4F6F8;
     padding: 20px 30px 0 80px;
 }
+.guyImg{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+.settings{
+    display: flex;
+    align-items: center;
+}
+.button{
+    width: 160px;
+    height: 45px;
+    background-color: #009dff;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: lighter;
+    font-size: 18px;
+    margin-left: 20px;
+   cursor: pointer;
+}
+.button2{
+    width: 160px;
+    height: 45px;
+    background-color: white;
+    border: 1px solid gray;
+    border-radius: 10px;
+    color: black;
+    font-weight: lighter;
+    font-size: 18px;
+    margin-left: 15px;
+   cursor: pointer;
+}
+.form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: rgb(220, 220, 220);
+  }
+  .form input {
+    width: 45%;
+    margin: 10px 0;
+    padding: 8px;
+    border: 2px solid #0499F5;
+    border-radius: 5px;
+  }
+  .inputText{
+    color: rgb(175, 169, 169);
+    align-items: center;
+    margin-top: 15px;
+  }

@@ -1,5 +1,7 @@
+
+import Column from '../../components/column';
 import styles from '../../styles/results.module.css';
-import Column from '@/components/column';
+
 
 export default function Results() {
     return(

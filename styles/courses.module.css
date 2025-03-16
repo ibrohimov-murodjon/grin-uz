@@ -3,10 +3,6 @@
     font-family: sans-serif;
 }
 
-.column{
-    width: 20%;
-}
-
 .container{
     width: 100%;
     background-color: #F4F6F8;
@@ -61,6 +57,7 @@
     .card{
         width: 300px;
         display: block;
+        text-align: center;
     }   
     .image{
         width: 100%;

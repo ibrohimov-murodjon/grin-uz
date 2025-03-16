@@ -8,9 +8,7 @@ import thumb from '../../public/thumb.svg';
 export default function BookCourse() {
     return (
         <div className={styles.BookCourse}>
-            <div className={styles.Column}>
                 <Column />
-            </div>
             <div className={styles.container}>
             <div className={styles.info}>
                     <h1>The English Master Course</h1>
@@ -31,8 +29,8 @@ export default function BookCourse() {
                </div>
                 <div className={styles.video}>
                     <iframe 
-                        width="1015" 
-                        height="566" 
+                        width="100%" 
+                        height="600" 
                         src="https://www.youtube.com/embed/NzTEZgFEr9k?si=JwzHnBEEQesLaQke" 
                         title="YouTube video player" 
                         frameBorder="0"

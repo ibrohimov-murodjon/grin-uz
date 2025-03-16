@@ -2,7 +2,6 @@ import styles from '../../styles/Dashboard.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
 import hello from '../../public/hello.png';
-import Column from '@/components/column';
 import beginner from '../../public/beginner.svg';
 import copy from '../../public/copy.svg';
 import time from '../../public/time.svg';
@@ -11,6 +10,7 @@ import person from '../../public/person.svg';
 import book from '../../public/book.svg';
 import kid from '../../public/kid.svg';
 import arrow from '../../public/arrow.svg';
+import Column from '../../components/column';
 
 export default function Dashboard() {
   
