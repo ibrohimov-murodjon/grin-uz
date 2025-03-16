@@ -33,15 +33,6 @@ export default function EnglishCourse() {
                     </div>
                </div>
                 <div className={styles.video}>
-                    {/* <iframe 
-                        width="100%" 
-                        height="600" 
-                        src="https://www.youtube.com/embed/NzTEZgFEr9k?si=JwzHnBEEQesLaQke" 
-                        title="YouTube video player" 
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowFullScreen>
-                    </iframe> */}
                      <ReactPlayer
                         url="https://www.youtube.com/embed/NzTEZgFEr9k?"
                         controls
