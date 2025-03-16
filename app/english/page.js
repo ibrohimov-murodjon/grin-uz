@@ -1,9 +1,14 @@
+"use client";
+
 import styles from '../../styles/english.module.css';
 import Column from '@/components/column';
 import Image from 'next/image';
 import copy from '../../public/copy.svg';
 import time from '../../public/time.svg';
 import thumb from '../../public/thumb.svg';
+import dynamic from 'next/dynamic';
+
+const ReactPlayer = dynamic(() => import('react-player'), { ssr: false });
 
 export default function EnglishCourse() {
     return (
@@ -28,7 +33,7 @@ export default function EnglishCourse() {
                     </div>
                </div>
                 <div className={styles.video}>
-                    <iframe 
+                    {/* <iframe 
                         width="100%" 
                         height="600" 
                         src="https://www.youtube.com/embed/NzTEZgFEr9k?si=JwzHnBEEQesLaQke" 
@@ -36,7 +41,13 @@ export default function EnglishCourse() {
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowFullScreen>
-                    </iframe>
+                    </iframe> */}
+                     <ReactPlayer
+                        url="https://www.youtube.com/embed/NzTEZgFEr9k?"
+                        controls
+                        width="100%"
+                        height="100%"
+                    />
                     <div className={styles.steps}>
                         <button className={styles.stepOne}>Prev Lesson</button>
                         <span className={styles.span}>5/27</span>

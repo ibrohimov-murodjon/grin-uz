@@ -47,7 +47,9 @@
     font-size: 15px;
   }
 .video {
-    margin: 50px 200px 50px 200px;
+    
+    height: 600px;
+    margin: 50px 100px 50px 100px;
 }
 /* .video iframe {
     width: 100%;
@@ -92,8 +94,7 @@
 }
 
 .info {
-    
-    padding: 30px;
+    padding: 30px 100px;
 }
 .getting a {
     font-size: 20px;
@@ -109,19 +110,22 @@
     font-size: 24px;
 }
 
+
+
+
 @media(max-width: 1600px) {
-    .video iframe {
+    /* .video iframe {
         height: 400px;
-    }
+    } */
 }
 
 @media(max-width: 1200px) {
     .container {
         width: 100%;
     }
-    .video iframe {
-        width: 100%;
-        height: 300px;
+    .video {
+        
+        height: 400px;
     }
     /* .steps {
         width: 100%;
@@ -136,11 +140,18 @@
     }
 }
 
+@media(max-width: 1000px) {
+    .video {
+        height: 250px;
+    }
+}
+
 @media(max-width: 830px) {
     .EnglishCourse {
         display: block;
     }
     .video {
+        height: 350px;
         padding: 10px;
         display: flex;
         flex-direction: column;
@@ -154,9 +165,9 @@
         justify-content: center;
 
     }
-    .video iframe {
+    /* .video iframe {
         width: 500px;
-    }
+    } */
     .steps {
         width: 360px;
     }
@@ -164,20 +175,23 @@
 
 @media(max-width: 620px) {
     
-    .video iframe {
-        padding: 10px;
-        width: 400px;
+    .video {
+        padding: 10px 1px;
         height: 260px;
     }
+    .info {
+        padding: 30px; 
+      }
   
 }
 
 @media(max-width: 430px) {
     
-    .video iframe {
-        width: 300px;
+    .video {
+        width: 60%;
         height: 190px;
     }
+   
     .steps {
         width: 280px;
     }
