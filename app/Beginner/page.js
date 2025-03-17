@@ -1,16 +1,21 @@
-import styles from '../../styles/women.module.css';
+"use client";
+
+import styles from '../../styles/Beginner.module.css';
 import Column from '@/components/column';
-import Image from 'next/image';
+import Image from 'next/image'; 
 import copy from '../../public/copy.svg';
 import time from '../../public/time.svg';
 import thumb from '../../public/thumb.svg';
+import dynamic from 'next/dynamic';
 
-export default function WomenCourse() {
+const ReactPlayer = dynamic(() => import('react-player'), { ssr: false });
+
+export default function BeginnerCourse() {
     return (
-        <div className={styles.WomenCourse}>
+        <div className={styles.BeginnerCourse}>
                 <Column />
             <div className={styles.container}>
-               <div className={styles.info}>
+                <div className={styles.info}>
                     <h1>The English Master Course</h1>
                     <div className={styles.buttons}>
                         <div className={styles.lessons}>
@@ -28,15 +33,13 @@ export default function WomenCourse() {
                     </div>
                </div>
                 <div className={styles.video}>
-                    <iframe 
-                        width="100%" 
-                        height="600" 
-                        src="https://www.youtube.com/embed/NzTEZgFEr9k?si=JwzHnBEEQesLaQke" 
-                        title="YouTube video player" 
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowFullScreen>
-                    </iframe>
+                     <ReactPlayer
+                        className={styles.player}
+                        url="https://www.youtube.com/embed/NzTEZgFEr9k?"
+                        controls
+                        width="100%"
+                        height="100%"
+                    />
                     <div className={styles.steps}>
                         <button className={styles.stepOne}>Prev Lesson</button>
                         <span className={styles.span}>5/27</span>

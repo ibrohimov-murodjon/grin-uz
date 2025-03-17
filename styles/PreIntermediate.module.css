@@ -1,4 +1,4 @@
-.BookCourse{
+.PreIntermediate{
     display: flex;
     font-family: sans-serif;
 }
@@ -47,7 +47,9 @@
     font-size: 15px;
   }
 .video {
-    margin: 50px 200px 50px 200px;
+    
+    height: 700px;
+    margin: 50px 100px 50px 100px;
 }
 /* .video iframe {
     width: 100%;
@@ -92,8 +94,7 @@
 }
 
 .info {
-    
-    padding: 30px;
+    padding: 30px 100px;
 }
 .getting a {
     font-size: 20px;
@@ -109,9 +110,12 @@
     font-size: 24px;
 }
 
+
+
+
 @media(max-width: 1600px) {
-    .video iframe {
-        height: 400px;
+    .video {
+        height: 550px;
     }
 }
 
@@ -119,15 +123,15 @@
     .container {
         width: 100%;
     }
-    .video iframe {
-        width: 100%;
-        height: 300px;
+    .video {
+        
+        height: 400px;
     }
     /* .steps {
         width: 100%;
     } */
     .section {
-        width: 750px;
+        width: 100%;
         padding: 10px;
         
     }
@@ -136,11 +140,18 @@
     }
 }
 
+@media(max-width: 1000px) {
+    .video {
+        height: 250px;
+    }
+}
+
 @media(max-width: 830px) {
-    .BookCourse {
+    .PreIntermediate {
         display: block;
     }
     .video {
+        height: 350px;
         padding: 10px;
         display: flex;
         flex-direction: column;
@@ -154,9 +165,9 @@
         justify-content: center;
 
     }
-    .video iframe {
+    /* .video iframe {
         width: 500px;
-    }
+    } */
     .steps {
         width: 360px;
     }
@@ -164,20 +175,31 @@
 
 @media(max-width: 620px) {
     
-    .video iframe {
-        padding: 10px;
-        width: 400px;
+    .video {
+        padding: 10px 1px;
         height: 260px;
     }
+    .info {
+        padding: 30px; 
+      }
   
+}
+@media(max-width: 500px) {
+    .video {
+        height: 260px;
+        margin: 30px 90px;
+    } 
 }
 
 @media(max-width: 430px) {
     
-    .video iframe {
+    .video {
         width: 300px;
-        height: 190px;
+        /* height: 190px; */
+        margin: 0;
+        padding: 40px;
     }
+   
     .steps {
         width: 280px;
     }
@@ -186,5 +208,12 @@
     }
     .step {
         width: 100px;
+    }
+}
+
+@media(max-width: 380px) {
+    .video {
+        width: 260px;
+
     }
 }
