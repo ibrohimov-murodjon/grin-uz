@@ -1,24 +1,69 @@
 "use client";
 
-import styles from '../../styles/intermediate.module.css';
-import Column from '@/components/column';
-import Image from 'next/image'; 
-import copy from '../../public/copy.svg';
-import time from '../../public/time.svg';
-import thumb from '../../public/thumb.svg';
-import dynamic from 'next/dynamic';
+import { useState } from "react";
+import styles from "../../styles/intermediate.module.css";
+import Column from "@/components/column";
+import Image from "next/image";
+import copy from "../../public/copy.svg";
+import time from "../../public/time.svg";
+import thumb from "../../public/thumb.svg";
+import dynamic from "next/dynamic";
 
-const ReactPlayer = dynamic(() => import('react-player'), { ssr: false });
+const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
+
+const lessons = [
+    { id: 1, url: "https://www.youtube.com/embed/NzTEZgFEr9k?", title: "Lesson 1" },
+    { id: 2, url: "https://www.youtube.com/embed/tLULIzOj-Ew?si=404B770YDBtkupbC", title: "Lesson 2" },
+    { id: 3, url: "https://www.youtube.com/embed/J09NUmXEJuY?si=gf3RJGKWvX3yQNU8", title: "Lesson 3" },
+    { id: 4, url: "https://www.youtube.com/embed/evgnQgCVJSI?si=jcks-J_J4yiGFH9y", title: "Lesson 3" },
+    { id: 5, url: "https://www.youtube.com/embed/sCiG6rlk2Bc?si=4u_8QgcEG4asUWzI", title: "Lesson 3" },
+    { id: 6, url: "https://www.youtube.com/embed/F5ea6GC843g?si=LOmLADgrFTXMkbnb", title: "Lesson 3" },
+    { id: 7, url: "https://www.youtube.com/embed/J09NUmXEJuY?si=gf3RJGKWvX3yQNU8", title: "Lesson 3" },
+    { id: 8, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 9, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 10, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 11, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 12, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 13, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 14, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 15, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 16, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 17, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 18, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 19, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 20, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 21, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 22, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 23, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 24, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 25, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 26, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+    { id: 27, url: "https://www.youtube.com/embed/abc456?", title: "Lesson 3" },
+];
 
 export default function InterCourse() {
+    const [currentLesson, setCurrentLesson] = useState(0);
+
+    const handleNext = () => {
+        if (currentLesson < lessons.length - 1) {
+            setCurrentLesson(currentLesson + 1);
+        }
+    };
+
+    const handlePrev = () => {
+        if (currentLesson > 0) {
+            setCurrentLesson(currentLesson - 1);
+        }
+    };
+
     return (
         <div className={styles.InterCourse}>
-                <Column />
+            <Column />
             <div className={styles.container}>
                 <div className={styles.info}>
                     <h1>The English Master Course</h1>
                     <div className={styles.buttons}>
-                        <div className={styles.lessons}>
+                    <div className={styles.lessons}>
                         <Image alt='copy' src={copy}></Image>
                         <p>18 Lesson</p>
                         </div>
@@ -28,22 +73,34 @@ export default function InterCourse() {
                         </div>
                         <div className={styles.level}>
                         <Image alt='thumb' src={thumb}></Image>
-                        <p>Beginner</p>
+                        <p>intermediate</p>
                         </div>
                     </div>
-               </div>
+                </div>
                 <div className={styles.video}>
-                     <ReactPlayer
+                    <ReactPlayer
                         className={styles.player}
-                        url="https://www.youtube.com/embed/NzTEZgFEr9k?"
+                        url={lessons[currentLesson].url}
                         controls
                         width="100%"
                         height="100%"
                     />
                     <div className={styles.steps}>
-                        <button className={styles.stepOne}>Prev Lesson</button>
-                        <span className={styles.span}>5/27</span>
-                        <button className={styles.step}>Next Step</button>
+                        <button 
+                            className={styles.stepOne} 
+                            onClick={handlePrev} 
+                            disabled={currentLesson === 0}
+                        >
+                            Prev Lesson
+                        </button>
+                        <span className={styles.span}>{currentLesson + 1}/{lessons.length}</span>
+                        <button 
+                            className={styles.step} 
+                            onClick={handleNext} 
+                            disabled={currentLesson === lessons.length - 1}
+                        >
+                            Next Step
+                        </button>
                     </div>
                 </div>
                 <div className={styles.section}>
@@ -87,7 +144,6 @@ export default function InterCourse() {
                         <div style={{ width: '100%', height: '1px', backgroundColor: '#ccc', margin: '16px 0' }} />
                     </div>
                 </div>
-
             </div>
         </div>
     );
@@ -102,19 +158,28 @@ export default function InterCourse() {
 
 
 
-// import styles from '../../styles/women.module.css';
+
+
+
+
+// "use client";
+
+// import styles from '../../styles/Beginner.module.css';
 // import Column from '@/components/column';
-// import Image from 'next/image';
+// import Image from 'next/image'; 
 // import copy from '../../public/copy.svg';
 // import time from '../../public/time.svg';
 // import thumb from '../../public/thumb.svg';
+// import dynamic from 'next/dynamic';
 
-// export default function WomenCourse() {
+// const ReactPlayer = dynamic(() => import('react-player'), { ssr: false });
+
+// export default function BeginnerCourse() {
 //     return (
-//         <div className={styles.WomenCourse}>
+//         <div className={styles.BeginnerCourse}>
 //                 <Column />
 //             <div className={styles.container}>
-//                <div className={styles.info}>
+//                 <div className={styles.info}>
 //                     <h1>The English Master Course</h1>
 //                     <div className={styles.buttons}>
 //                         <div className={styles.lessons}>
@@ -132,15 +197,13 @@ export default function InterCourse() {
 //                     </div>
 //                </div>
 //                 <div className={styles.video}>
-//                     <iframe 
-//                         width="100%" 
-//                         height="600" 
-//                         src="https://www.youtube.com/embed/NzTEZgFEr9k?si=JwzHnBEEQesLaQke" 
-//                         title="YouTube video player" 
-//                         frameBorder="0"
-//                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-//                         allowFullScreen>
-//                     </iframe>
+//                      <ReactPlayer
+//                         className={styles.player}
+//                         url="https://www.youtube.com/embed/NzTEZgFEr9k?"
+//                         controls
+//                         width="100%"
+//                         height="100%"
+//                     />
 //                     <div className={styles.steps}>
 //                         <button className={styles.stepOne}>Prev Lesson</button>
 //                         <span className={styles.span}>5/27</span>
