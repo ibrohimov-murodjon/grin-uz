@@ -13,28 +13,28 @@ export default function Courses() {
             <div className={styles.container}>
                 <h1>Courses</h1>
                 <div className={styles.cardsContainer}>
-                    <Link href='/english' className={styles.card}>
+                    <Link href='/Beginner' className={styles.card}>
                         <Image className={styles.image} src={beginner} alt="English Course" width={116} height={106} />
                         <div className={styles.info}>
                             <h2>English Master Course</h2>
                             <p>Learn grammar, pronunciation, and writing skills.</p>
                         </div>
                     </Link>
-                    <Link href='/book' className={styles.card}>
+                    <Link href='/Elementary' className={styles.card}>
                     <Image className={styles.image} src={book} alt="English Course" width={116} height={106} />
                     <div className={styles.info}>
                             <h2>Elementary</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
                         </div>
                     </Link>
-                    <Link href='/child' className={styles.card}>
+                    <Link href='/PreIntermediate' className={styles.card}>
                     <Image className={styles.image} src={kid} alt="English Course" width={116} height={106} />
                     <div className={styles.info}>
                             <h2>Pre-intermediate</h2>
                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
                         </div>
                     </Link>
-                    <Link href='/women' className={styles.card}>
+                    <Link href='/intermediate' className={styles.card}>
                     <Image className={styles.image} src={teacher} alt="English Course" width={116} height={106} />
                     <div className={styles.info}>
                             <h2>Intermediate</h2>
