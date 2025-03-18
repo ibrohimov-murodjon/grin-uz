@@ -6,7 +6,7 @@ const ProfileContext = createContext();
 
 
 export function ProfileProvider({ children }) {
-  const [profileImage, setProfileImage] = useState("/Guy.jpg");
+  const [profileImage, setProfileImage] = useState("/Guy.png");
 
   return (
     <ProfileContext.Provider value={{ profileImage, setProfileImage }}>

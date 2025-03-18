@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useState } from 'react';
 import styles from '../../styles/Dashboard.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -10,17 +12,24 @@ import person from '../../public/person.svg';
 import book from '../../public/book.svg';
 import kid from '../../public/kid.svg';
 import arrow from '../../public/arrow.svg';
-import Column from '../../components/column';
 
 export default function Dashboard() {
-  
+
+  const [username, setUsername] = useState('');
+
+  useEffect(() => {
+    const savedUsername = localStorage.getItem('username');
+    if (savedUsername) {
+      setUsername(savedUsername);
+    }
+  }, []);
+
   return (
     <div className={styles.container}>
-      <Column/>
       <div className={styles.dashboard}> 
         <div className={styles.meet}>
           <div className={styles.text}>
-          <h1>Hello, John</h1>
+          <h1>Hello, {username}!</h1>
           <p>Welcome to your personal account - learn, track your progress <br/> and reach new heights in English with Grin.uz!</p>
           </div>
           <Image alt='hello' className={styles.hello} src={hello} />

@@ -1,19 +1,24 @@
 "use client";
-
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useProfile } from "../context/ProfileContext";
 import styles from "../../styles/settings.module.css";
-import Column from '../../components/column/index'
 import Image from "next/image";
 
 export default function Settings() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
   const { profileImage, setProfileImage } = useProfile();
   const fileInputRef = useRef(null);
   const router = useRouter();
+  const [username, setUsername] = useState('');
+
+  useEffect(() => {
+    const savedUsername = localStorage.getItem('username');
+    if (savedUsername) {
+      setUsername(savedUsername);
+    }
+  }, []);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -31,14 +36,11 @@ export default function Settings() {
 
  
   const handleDeletePhoto = () => {
-    setProfileImage("/Guy.jpg"); // Заменяем на стандартное
+    setProfileImage("/Guy.png");
   };
 
   return (
     <div className={styles.settings}>
-      <div className={styles.column}>
-        <Column />
-      </div>
       <div className={styles.container}>
         <h1>Profile Settings</h1>
         <div className={styles.settings}>
@@ -66,7 +68,7 @@ export default function Settings() {
             <div className={styles.inputText}>Name</div>
             <input
               type="text"
-              placeholder="Kelvin Klein"
+              placeholder={username}
               value={name}
               onChange={(e) => setName(e.target.value)}
               required

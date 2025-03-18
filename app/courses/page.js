@@ -1,6 +1,4 @@
 import styles from '../../styles/courses.module.css';
-import Column from '@/components/column';
-
 import Image from 'next/image';
 import beginner from '../../public/courses/beginner.svg';
 import book from '../../public/courses/book.svg';
@@ -12,7 +10,6 @@ import Link from 'next/link';
 export default function Courses() {
     return (
         <div className={styles.courses}>
-                <Column />
             <div className={styles.container}>
                 <h1>Courses</h1>
                 <div className={styles.cardsContainer}>

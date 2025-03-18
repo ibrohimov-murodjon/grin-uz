@@ -40,7 +40,7 @@
   }
   
   .form input {
-    width: 100%;
+    width: 440px;
     margin: 20px 0;
     padding: 8px;
     border: 2px solid #0499F5;
@@ -54,41 +54,68 @@
   }
 
   .loginButton{
-    width: 100%;
+    width: 460px;
     margin-top: 50px;
+
   }
 
   .loginButton button {
     width: 100%;
-    padding: 8px;
     background-color: #0499F5;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    height: 40px;
+    font-size: 15px;
+  }
+
+
+  .passwordContainer {
+    position: relative; /* Ensure the error message is positioned relative to this container */
   }
   
-  .createAccount {
-    background-color: green;
-    color: white;
-    padding: 8px;
-    border: none;
-    cursor: pointer;
+  .error {
+    position: absolute; /* Position the error message absolutely */
+    left: 0;
+    color: red;
+    font-size: 12px; /* Smaller font size */
+    margin: 0; /* Remove default margin */
+    padding: 0; /* Remove default padding */
   }
+  .inputText{
+    color: rgb(175, 169, 169);
+    align-items: center;
+    margin-bottom: -10px;
+  }
+
   @media (max-width:400px){
     .form{
       width: 300px;
       
     }
+    .form input{
+      width: 300px;
+      align-items: center;
+    }
     .loginButton{
-      margin-left: 10px;
+      width: 320px;
     }
     .welcome p{
       text-align: center;
     }
   }
   @media (max-width:640px){
-    .loginButton{
-      margin-left: 10px;
+    .form{
+      width: 300px;
+      
     }
+    .form input{
+      width: 300px;
+      align-items: center;
+    }
+    .loginButton{
+      width: 320px;
+    }
+    
   }

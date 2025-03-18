@@ -1,29 +1,48 @@
-// app/layout.js
-import './globals.css';
+"use client";
+import React, { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from "next/navigation"; 
 import Profile from '../components/Profile/profile';
 import { ProfileProvider } from './context/ProfileContext';
+import MainContent from '@/components/maincontent';
+import Column from '@/components/column';
+import styles from '../styles/layout.module.css';
+import logo from '../public/logo.svg';
 
 export default function RootLayout({ children }) {
+
+  const pathname = usePathname(); 
+  
   return (
     <html lang="en">
       <head>
-        <title>My Project</title>
+        <title>Grin</title>
       </head>
       <body>
-        <ProfileProvider>
-          <header
-          style={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            padding: '1rem',
-            backgroundColor: '#f5f5f5',
-          }}
-        >
-          <Profile name="Kelvin Klein" imageUrl="../../public/Guy.jpg" />
-        </header>
-        <main>{children}</main>
+          <div className={styles.body} style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+          <ProfileProvider>
+        {pathname !== '/login' && (
+            <div className={styles.header}>
+              <div className={styles.box}></div>
+              <Link className={styles.name} href='/dashboard'>
+                        <div className={styles.logo}>
+                            <Image className={styles.icon} src={logo} alt="logo" />
+                            <h1>rin.uz</h1>
+                        </div>
+                    </Link>
+              <Profile name="Kelvin Kleina" imageUrl="../../public/Guy.jpg" />
+            </div>
+          )}
+      <div className={styles.content}>
+      {pathname !== '/login' && (
+        <Column/>
+      )}
+        <MainContent>{children}</MainContent>
+        </div>
         </ProfileProvider>
-      </body>
+        </div>
+        </body>
     </html>
   );
 }

@@ -1,5 +1,4 @@
 'use client'
-
 import React, { useState } from 'react';
 import styles from '../../styles/column.module.css';
 import Link from 'next/link';
@@ -21,12 +20,6 @@ const Column = () => {
     return (
         <>
             <div className={styles.header}>
-            <Link className={styles.name} href='/dashboard'>
-                        <div className={styles.logo}>
-                            <Image className={styles.icon} src={logo} alt="logo" />
-                            <h1>rin.uz</h1>
-                        </div>
-                    </Link>
             <button onClick={toggleVisibility} className={styles.toggleButton}>
                 <Image
                     src={isVisible ? '/close.svg' : '/menu.svg'}
