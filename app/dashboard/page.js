@@ -14,14 +14,33 @@ import kid from '../../public/kid.svg';
 import arrow from '../../public/arrow.svg';
 
 export default function Dashboard() {
+  const [name, setName] = useState('');
+  
+   // Загрузка значений и подписка на изменения
+   useEffect(() => {
+    // Функция для обновления состояния
+    const updateValues = () => {
+      const storedName = localStorage.getItem('name') || '';
+  
+      setName(storedName);
+    };
 
-  const [username, setUsername] = useState('');
+    // Первоначальная загрузка
+    updateValues();
 
-  useEffect(() => {
-    const savedUsername = localStorage.getItem('username');
-    if (savedUsername) {
-      setUsername(savedUsername);
-    }
+    // Обработчик для изменений из других вкладок
+    const handleStorageChange = (e) => {
+      if (e.key === 'name') {
+        updateValues();
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+
+    // Отписка при размонтировании
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+    };
   }, []);
 
   return (
@@ -29,7 +48,7 @@ export default function Dashboard() {
       <div className={styles.dashboard}> 
         <div className={styles.meet}>
           <div className={styles.text}>
-          <h1>Hello, {username}!</h1>
+          <h1>Hello, {name}!</h1>
           <p>Welcome to your personal account - learn, track your progress <br/> and reach new heights in English with Grin.uz!</p>
           </div>
           <Image alt='hello' className={styles.hello} src={hello} />

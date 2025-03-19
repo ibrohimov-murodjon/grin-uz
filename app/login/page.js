@@ -1,25 +1,53 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-// import { useRouter } from "next/router";
 import styles from '../../styles/Login.module.css';
 import Image from "next/image";
 import logo from '../../public/logo.png';
 
 export default function Login() {
+
+  const [name, setName] = useState('');
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [inputValue, setInputValue] = useState('');
   const router = useRouter();
 
+  useEffect(() => {
+    const savedName = localStorage.getItem('name') || '';
+    const savedEmail = localStorage.getItem('email') || '';
+    const savedPassword = localStorage.getItem('password') || '';
+
+    setName(savedName);
+    setEmail(savedEmail);
+    setPassword(savedPassword);
+  }, []);
+
+  const handleNameChange = (e) => {
+    const value = e.target.value;
+    setName(value);
+    localStorage.setItem('name', value);
+  };
+
+  const handleEmailChange = (e) => {
+    const value = e.target.value;
+    setEmail(value);
+    localStorage.setItem('email', value);
+  };
+
+  const handlePasswordChange = (e) => {
+    const value = e.target.value;
+    setPassword(value);
+    localStorage.setItem('password', value);
+  };
+  
+  
   const handleLogin = (e) => {
     e.preventDefault();
-    localStorage.setItem('username', inputValue);
     if (password === "1234") {
-
       router.push('/dashboard');
-    } else {
+    }
+    else {
       setErrorMessage("Incorrect password. Please try again.");
     }
   };
@@ -37,15 +65,15 @@ export default function Login() {
           <input
             type="text"
             placeholder="Name"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
+            value={name}
+            onChange={handleNameChange}
+            required
           />
           <div className={styles.inputText}>Email</div>
           <input
             type="email"
-            placeholder="Email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={handleEmailChange}
             required
           />
           <div className={styles.passwordContainer}>
@@ -54,10 +82,10 @@ export default function Login() {
               type="password"
               placeholder="Password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={handlePasswordChange}
               required
             />
-            {errorMessage && <p className={styles.error}>{errorMessage}</p>} {/* Display error message */}
+            {errorMessage && <p className={styles.error}>{errorMessage}</p>}
           </div>
           <div className={styles.loginButton}>
             <button type="submit">Log in</button>
