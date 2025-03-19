@@ -43,6 +43,7 @@ const Column = () => {
                         <p><Image className={styles.navIcon} src={mail} alt="mail" /><Link className={styles.page} href='/results'>Results</Link></p>
                         <p><Image className={styles.navIcon} src={certificate} alt="file" /><Link className={styles.page} href='/certificate'>Certificate</Link></p>
                         <p><Image className={styles.navIcon} src={setting} alt="setting" /><Link className={styles.page} href='/settings'>Settings</Link></p>
+                        <p><Link className={styles.page} href='/support'>Support</Link></p>
                     </div>
                 </div>
             </div>

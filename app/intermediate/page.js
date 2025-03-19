@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import styles from "../../styles/intermediate.module.css";
-import Column from "@/components/column";
+// import Column from "@/components/column";
 import Image from "next/image";
 import copy from "../../public/copy.svg";
 import time from "../../public/time.svg";
@@ -58,7 +58,7 @@ export default function InterCourse() {
 
     return (
         <div className={styles.InterCourse}>
-            <Column />
+            {/* <Column /> */}
             <div className={styles.container}>
                 <div className={styles.info}>
                     <h1>The English Master Course</h1>
