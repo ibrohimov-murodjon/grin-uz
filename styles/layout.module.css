@@ -19,6 +19,10 @@
     height: 5px;
 }
 
+.profile{
+    cursor: pointer;
+}
+
 .name{
     display: none;
     justify-content: center;
