@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from "next/navigation"; 
@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
               <Link className={styles.name} href='/dashboard'>
                         <div className={styles.logo}>
                             <Image className={styles.icon} src={logo} alt="logo" />
-                            <h1>rin.uz</h1>
+                            <h1 style={{ margin: 0}}>rin.uz</h1>
                         </div>
                     </Link>
               <Profile name="Kelvin Kleina" imageUrl="../../public/Guy.jpg" />

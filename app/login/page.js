@@ -1,46 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from '../../styles/Login.module.css';
 import Image from "next/image";
 import logo from '../../public/logo.png';
 
 export default function Login() {
-
   const [name, setName] = useState('');
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState("");
   const router = useRouter();
 
-  useEffect(() => {
-    const savedName = localStorage.getItem('name') || '';
-    const savedEmail = localStorage.getItem('email') || '';
-    const savedPassword = localStorage.getItem('password') || '';
-
-    setName(savedName);
-    setEmail(savedEmail);
-    setPassword(savedPassword);
-  }, []);
-
-  const handleNameChange = (e) => {
-    const value = e.target.value;
-    setName(value);
-    localStorage.setItem('name', value);
+  const handleSave = () => {
+    localStorage.setItem('name', name);
+    localStorage.setItem('email', email);
+    localStorage.setItem('password', password);
   };
-
-  const handleEmailChange = (e) => {
-    const value = e.target.value;
-    setEmail(value);
-    localStorage.setItem('email', value);
-  };
-
-  const handlePasswordChange = (e) => {
-    const value = e.target.value;
-    setPassword(value);
-    localStorage.setItem('password', value);
-  };
-  
   
   const handleLogin = (e) => {
     e.preventDefault();
@@ -66,14 +42,14 @@ export default function Login() {
             type="text"
             placeholder="Name"
             value={name}
-            onChange={handleNameChange}
+            onChange={(e) => setName(e.target.value)}
             required
           />
           <div className={styles.inputText}>Email</div>
           <input
             type="email"
             value={email}
-            onChange={handleEmailChange}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
           <div className={styles.passwordContainer}>
@@ -82,13 +58,13 @@ export default function Login() {
               type="password"
               placeholder="Password"
               value={password}
-              onChange={handlePasswordChange}
+              onChange={(e) => setPassword(e.target.value)}
               required
             />
             {errorMessage && <p className={styles.error}>{errorMessage}</p>}
           </div>
           <div className={styles.loginButton}>
-            <button type="submit">Log in</button>
+            <button onClick={handleSave}>Log in</button>
           </div>
         </form>
       </div>

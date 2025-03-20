@@ -9,6 +9,7 @@ import time from "../../public/time.svg";
 import thumb from "../../public/thumb.svg";
 import dynamic from "next/dynamic";
 
+
 const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
 
 const lessons = [
