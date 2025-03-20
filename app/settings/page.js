@@ -26,6 +26,7 @@ export default function Settings() {
     localStorage.setItem('name', name);
     localStorage.setItem('email', email);
     localStorage.setItem('password', password);
+    window.location.reload();
   };
 
 useEffect(() => {

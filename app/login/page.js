@@ -48,6 +48,7 @@ export default function Login() {
           <div className={styles.inputText}>Email</div>
           <input
             type="email"
+            placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required

@@ -1,7 +1,6 @@
 .settings{
     display: flex;
     font-family: sans-serif;
-    justify-content: center;
 }
 .container{
     width: 100%;
@@ -76,6 +75,12 @@
     border: 2px solid #009dff;
     background-color: #009dff;
   }
+
+  .save:active{
+    border: #0076bf;
+    background-color: #0076bf;
+  }
+
 @media (max-width:830px){
   .container{
     padding: 0;

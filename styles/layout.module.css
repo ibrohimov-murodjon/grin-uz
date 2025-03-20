@@ -20,7 +20,7 @@
 }
 
 .name{
-    display: flex;
+    display: none;
     justify-content: center;
     text-decoration: none;
     color: black;
