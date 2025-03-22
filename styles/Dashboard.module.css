@@ -13,7 +13,9 @@
 .meet{
   width: 100%;
   height: 300px;
-  background-image: url('../public/gradient.png'); 
+  /* background-image: url('../public/gradient.png'); 
+   */
+   background-color: #0499F5;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

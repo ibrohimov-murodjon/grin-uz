@@ -51,7 +51,7 @@ export default function Dashboard() {
           <h1>Hello, {name}!</h1>
           <p>Welcome to your personal account - learn, track your progress <br/> and reach new heights in English with Grin.uz!</p>
           </div>
-          <Image alt='hello' className={styles.hello} src={hello} />
+{/* <Image alt='hello' className={styles.hello} src={hello} /> */}
         </div>
       <div className={styles.courses}>
         <p>English courses and programmes</p>
