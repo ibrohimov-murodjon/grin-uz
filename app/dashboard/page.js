@@ -4,13 +4,13 @@ import styles from '../../styles/Dashboard.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
 import hello from '../../public/hello.png';
-import beginner from '../../public/beginner.svg';
+import beginner from '../../public/beginner.png';
 import copy from '../../public/copy.svg';
 import time from '../../public/time.svg';
 import thumb from '../../public/thumb.svg';
 import person from '../../public/person.svg';
-import book from '../../public/book.svg';
-import kid from '../../public/kid.svg';
+import book from '../../public/book.jpg';
+import kid from '../../public/kid.jpg';
 import arrow from '../../public/arrow.svg';
 
 export default function Dashboard() {

@@ -180,6 +180,7 @@
 }
 
 .cardImg{
+  border-radius: 10px;
   width: 293px;
   height: 180px;
 }
