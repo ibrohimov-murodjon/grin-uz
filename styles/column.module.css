@@ -1,13 +1,15 @@
 .container {
   width: 200px;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 28px;
+  padding: 16px;
   transition: transform 0.3s ease-in-out;
-  background-color: white;
+  background-color: var(--sidebar-bg);
 }
 
 .column {
+  position: fixed;
   display: flex;
   flex-direction: column;
   gap: 50px;
@@ -15,12 +17,16 @@
 
 .name {
   text-decoration: none;
-  color: black;
+  color: var(--text-color)
 }
 
 .logo {
   display: flex;
   align-items: center;
+}
+
+.logo h1{
+  margin: 0;
 }
 
 .icon {
@@ -42,20 +48,27 @@
 }
 
 .navIcon {
+  cursor: pointer;
   width: 22px;
   height: 22px;
 }
 
 .page {
   text-decoration: none;
-  color: black;
+  color: var(--text-color);
+}
+
+.alt{
+  color: var(--text-color);
 }
 
 .header{
   display: none;
   width: 100%;
-  background-color: white;
+  background-color: var(--background-color);
 }
+
+
 
 @media (max-width: 830px) {
   .container {
@@ -79,12 +92,13 @@
   .hidden {
     transform: translateY(-100%);
   }
-  
+
   .visible {
     transform: translateX(0);
   }
 
   .column{
+    position: static;
     gap: 25px;
   }
 
@@ -94,8 +108,8 @@
       left: 20px;
       z-index: 1001;
       padding: 10px;
-      background-color: rgb(255, 255, 255);
-      color: white;
+      background-color: var(--background-color);
+      color: var(--text-color);
       border: none;
       border-radius: 5px;
       box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;

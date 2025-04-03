@@ -1,63 +1,16 @@
 .body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
     font-family: sans-serif;
-}
-
-.content{
-    display: flex;
-    flex: 1;
-}
-
-.header{
-    display: flex;
-    justify-content: space-between;
-    padding: 1rem;
-    background-color: white;
-}
-
-.box{
-    width: 133px;
-    height: 5px;
 }
 
 .profile{
     cursor: pointer;
 }
-
-.name{
-    display: none;
-    justify-content: center;
-    text-decoration: none;
-    color: black;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-}
-
-.icon {
-    width:30%;
-    height: 35px;
-    margin-top: 10px;
-  }
-
-@media(max-width:830px){
-    .content{
-        display: block;
-    }
-    .name{
-        display: block;
-    }
-}
-
-@media(max-width:600px){
-    .icon{
-        width: 20%;
-        height: 30px;
-    }
-}
-@media(max-width:360px){
-    .name{
-        font-size: 12px;
-    }
+.content{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
 }

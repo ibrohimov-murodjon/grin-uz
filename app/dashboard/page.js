@@ -3,19 +3,22 @@ import { useEffect, useState } from 'react';
 import styles from '../../styles/Dashboard.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-import hello from '../../public/hello.png';
 import beginner from '../../public/beginner.svg';
 import copy from '../../public/copy.svg';
+import copy2 from '../../public/copy2.svg';
 import time from '../../public/time.svg';
+import time2 from '../../public/time2.svg';
 import thumb from '../../public/thumb.svg';
+import thumb2 from '../../public/thumb2.svg';
 import person from '../../public/person.svg';
 import book from '../../public/book.svg';
 import kid from '../../public/kid.svg';
 import arrow from '../../public/arrow.svg';
+import { useTheme } from '../context/ThemeСontext/theme';
 
 export default function Dashboard() {
   const [name, setName] = useState('');
-  
+  const {moon} = useTheme()
    // Загрузка значений и подписка на изменения
    useEffect(() => {
     // Функция для обновления состояния
@@ -51,7 +54,6 @@ export default function Dashboard() {
           <h1>Hello, {name}!</h1>
           <p>Welcome to your personal account - learn, track your progress <br/> and reach new heights in English with Grin.uz!</p>
           </div>
-          <Image alt='hello' className={styles.hello} src={hello} />
         </div>
       <div className={styles.courses}>
         <p>English courses and programmes</p>
@@ -65,15 +67,15 @@ export default function Dashboard() {
           <Image alt='beginner' className={styles.cardImg} src={beginner}></Image>
           <div className={styles.buttons}>
             <div className={styles.lessons}>
-              <Image alt='copy' src={copy}></Image>
+              <Image alt='copy' src={moon ? copy2 : copy}></Image>
               <p>18 Lesson</p>
             </div>
             <div className={styles.time}>
-              <Image alt='time' src={time}></Image>
+              <Image alt='time' src={moon ? time2 : time}></Image>
               <p>1h 30m</p>
             </div>
             <div className={styles.level}>
-              <Image alt='thumb' src={thumb}></Image>
+              <Image alt='thumb' src={moon ? thumb2 : thumb}></Image>
               <p>Beginner</p>
             </div>
           </div>
@@ -91,15 +93,15 @@ export default function Dashboard() {
           <Image alt='beginner' className={styles.cardImg} src={book}></Image>
           <div className={styles.buttons}>
             <div className={styles.lessons}>
-              <Image alt='copy' src={copy}></Image>
+              <Image alt='copy' src={moon ? copy2 : copy}></Image>
               <p>18 Lesson</p>
             </div>
             <div className={styles.time}>
-              <Image alt='time' src={time}></Image>
+              <Image alt='time' src={moon ? time2 : time}></Image>
               <p>1h 30m</p>
             </div>
             <div className={styles.level}>
-              <Image alt='thumb' src={thumb}></Image>
+              <Image alt='thumb' src={moon ? thumb2 : thumb}></Image>
               <p>Beginner</p>
             </div>
           </div>
@@ -116,15 +118,15 @@ export default function Dashboard() {
           <Image alt='beginner' className={styles.cardImg} src={kid}></Image>
           <div className={styles.buttons}>
             <div className={styles.lessons}>
-              <Image alt='copy' src={copy}></Image>
+              <Image alt='copy' src={moon ? copy2 : copy}></Image>
               <p>18 Lesson</p>
             </div>
             <div className={styles.time}>
-              <Image alt='time' src={time}></Image>
+              <Image alt='time' src={moon ? time2 : time}></Image>
               <p>1h 30m</p>
             </div>
             <div className={styles.level}>
-              <Image alt='thumb' src={thumb}></Image>
+              <Image alt='thumb' src={moon ? thumb2 : thumb}></Image>
               <p>Beginner</p>
             </div>
           </div>

@@ -1,4 +1,40 @@
-body, html{
-    padding: 0;
-    margin: 0;
+body{
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --background-color: #f0f0f0;
+  --text-color: #000000;
+  --sidebar-bg: #ffffff;
+  --main-bg: #F4F6F8;
+  --contrast-text: #57BBF8;
+  --contrast-bg: #B1DFFC;
+  --button-border: #000000;
+}
+.dark {
+  --background-color: #1a1a1a;
+  --text-color: #ffffff;
+  --sidebar-bg: #2d2d2d;
+  --main-bg: #1a1a1a;
+  --contrast-text: #B1DFFC;
+  --contrast-bg: #57BBF8;
+  --button-border: #ffffff;
+}
+
+.body{
+  width: 100%;
+  display: flex;
+  font-family: sans-serif;
+}
+
+.content{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.aside{
+  height: 112vh;
+  background-color: var(--sidebar-bg);
 }

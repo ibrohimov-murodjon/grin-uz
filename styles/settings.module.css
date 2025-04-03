@@ -4,8 +4,9 @@
 }
 .container{
     width: 100%;
-    height: 91vh;
-    background-color: #F4F6F8;
+    height: 100vh;
+    background-color: var(--background-color);
+    color: var(--text-color);
     padding: 20px 30px 0 80px;
 }
 .guyImg{
@@ -21,16 +22,14 @@
 
 .buttons{
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
 }
 
 .button{
     width: 160px;
     height: 45px;
-    background-color: #009dff;
-    border: none;
-    border: 1px solid #009dff;
+    background-color: var(--button-color);
+    border: 1px solid var(--button-color);
     border-radius: 10px;
     color: white;
     font-weight: lighter;
@@ -38,24 +37,26 @@
    cursor: pointer;
 }
 .button2{
+    border: none;
     width: 160px;
     height: 45px;
-    background-color: white;
-    border: 1px solid gray;
     border-radius: 10px;
-    color: black;
     font-weight: lighter;
     font-size: 18px;
-   cursor: pointer;
+    cursor: pointer;
 }
 .form {
+  display: flex; 
+}
+
+.image{
   display: flex;
-  color: rgb(220, 220, 220);
-  flex-direction: column; 
+  align-items: center;
+  gap: 20px;
 }
 
   .form input {
-    width: 435px;
+    width: 550px;
     margin: 10px 0;
     padding: 8px;
     border: 2px solid #0499F5;
@@ -67,18 +68,48 @@
     margin-top: 15px;
   }
 
+  .profile{
+    width: 100%;
+  }
+
   .save{
     width: 100px;
     height: 30px;
     color: white;
     border-radius: 5px;
-    border: 2px solid #009dff;
-    background-color: #009dff;
+    border: 2px solid var(--button-color);
+    background-color: var(--button-color);
   }
 
-  .save:active{
-    border: #0076bf;
-    background-color: #0076bf;
+  .language{
+    display: flex;
+    align-items: center;
+  }
+
+  .text{
+    width: 50%;
+  }
+
+  .theme{
+    display: flex;
+  }
+
+  .language button{
+    color: var(--button-color);
+    border: 1px solid var(--button-color);
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: var(--background-color);
+  }
+
+  .languageButtons{
+    display: flex;
+    gap: 20px;
+  }
+
+  .language button:active{
+    color: var(--text-color);
+    background-color: var(--button-color);
   }
 
 @media (max-width:830px){

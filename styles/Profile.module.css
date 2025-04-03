@@ -1,0 +1,49 @@
+.profile {
+  min-width: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--background-color);
+}
+
+.avatar {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  object-fit: cover; 
+}
+
+.dropdown{
+  display: flex;
+  justify-content: center;
+}
+
+.dropDownElement{
+  width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 5px;  
+  padding: 10px;
+  border-radius: 4px;
+  color: var(--text-color);
+  text-decoration: none;   
+  background-color: var(--sidebar-bg);
+}
+.dropDownElement:hover{
+  background-color: var(--background-color);
+}
+.dropdownContent{
+  padding: 5px;
+  border-radius: 6px;
+  background-color: var(--sidebar-bg);
+  margin-top: 40px;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdownImg{
+  width: 15px;
+  height: 15px;
+}
