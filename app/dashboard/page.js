@@ -3,7 +3,12 @@ import { useEffect, useState } from 'react';
 import styles from '../../styles/Dashboard.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
+<<<<<<< HEAD
 import beginner from '../../public/beginner.svg';
+=======
+import hello from '../../public/hello.png';
+import beginner from '../../public/beginner.png';
+>>>>>>> 2a3fed1daf6a3973174ad44345a1e1fe2268ca91
 import copy from '../../public/copy.svg';
 import copy2 from '../../public/copy2.svg';
 import time from '../../public/time.svg';
@@ -11,8 +16,8 @@ import time2 from '../../public/time2.svg';
 import thumb from '../../public/thumb.svg';
 import thumb2 from '../../public/thumb2.svg';
 import person from '../../public/person.svg';
-import book from '../../public/book.svg';
-import kid from '../../public/kid.svg';
+import book from '../../public/book.jpg';
+import kid from '../../public/kid.jpg';
 import arrow from '../../public/arrow.svg';
 import { useTheme } from '../context/ThemeСontext/theme';
 
@@ -54,6 +59,10 @@ export default function Dashboard() {
           <h1>Hello, {name}!</h1>
           <p>Welcome to your personal account - learn, track your progress <br/> and reach new heights in English with Grin.uz!</p>
           </div>
+<<<<<<< HEAD
+=======
+{/* <Image alt='hello' className={styles.hello} src={hello} /> */}
+>>>>>>> 2a3fed1daf6a3973174ad44345a1e1fe2268ca91
         </div>
       <div className={styles.courses}>
         <p>English courses and programmes</p>

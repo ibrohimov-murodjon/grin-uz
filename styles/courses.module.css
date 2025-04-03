@@ -24,7 +24,9 @@
     margin-top: 20px;
 
 }
-
+    .image {
+        border-radius: 6px;
+    }
 .card {
     display: flex;
     background-color: var(--sidebar-bg);
