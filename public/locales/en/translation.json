@@ -1,0 +1,48 @@
+{
+
+    "column" : {
+        "home" : "Home",
+        "courses" : "My courses",
+        "results" : "Results",
+        "certificate" : "Certificate",
+        "settings" : "Settings"
+    },
+    "dashboard" : {
+        "title" : "Hello",
+        "paragraph" : "Welcome to your personal account - learn, track your progress\nand reach new heights in English with Grin.uz!",
+        "courses" : "English courses and programmes",
+        "showBtn" : "Show All",
+        "lessons" : "Lesson",
+        "course" : "The English Master Course: English Grammar",
+        "joinBtn" : "Join now"
+    },
+    "courses" : {
+        "title" : "Courses",
+        "beginner" : "English Course English Master Course",
+        "beginnerParagraph" : "Learn grammar, pronounciation, and writing skills.",
+        "elementaryParagraph" : "A Complete English Language Course: English Grammar, Speaking, Pronounciation, and Writing.",
+        "preInterParagraph" : "A Complete English Language Course: English Grammar, Speaking, Pronounciation, and Writing.",
+        "interParagraph" : "A Complete English Language Course: English Grammar, Speaking, Pronounciation, and Writing."
+    },
+    "certificate": {
+        "title" : "Received certificates",
+        "prononciation" : "English Pronounciation Masterclass",
+        "fluency" : "Advanced English Fluency The Complete Guide",
+        "downloadBtn" : "Download Certificate"
+    },
+    "settings": {
+        "title" : "My Settings",
+        "profile" : "Profile",
+        "profileParagraph" : "Your personal information and account\nsecurity settings.",
+        "changeBtn" : "Change photo",
+        "deleteBtn" : "Delete photo",
+        "inputName" : "Name", 
+        "inputEmail" : "Email",
+        "inputPassword" : "Password",
+        "language" : "Language",
+        "languageParagraph" : "Customize your language",
+        "theme" : "Theme Color",
+        "themeParagraph" : "Choose a preferred theme for the app",
+        "saveBtn" : "Save changes"
+    }
+}

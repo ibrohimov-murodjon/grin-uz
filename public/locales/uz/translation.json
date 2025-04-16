@@ -1,0 +1,47 @@
+{
+    "column"          : {
+        "home"        : "Bosh sahifa",
+        "courses"     : "Mening kurslarim",
+        "results"     : "Natijalar",
+        "certificate" : "Sertifikatlar",
+        "settings"    : "Sozlamalar"
+    },
+    "dashboard"       : {
+        "title"       : "Salom",
+        "paragraph"   : "Shaxsiy hisobingizga xush kelibsiz - o'rganing, muvaffaqiyatingizni kuzatib boring va\nGrin.uz bilan ingliz tilida yangi marralarni zabt eting!",
+        "courses"     : "Ingliz tili kurslari va dasturlari",
+        "showBtn"     : "Hammasini ko'rish",
+        "lessons"     : "Dars",
+        "course"      : "Ingliz tili magistrlik kursi: Ingliz tili grammatikasi",
+        "joinBtn"     : "Kirish"
+    },
+    "courses"         : {
+        "title"       : "Kurslar",
+        "beginner"    : "Ingliz tili kursi Ingliz tili magistratura kursi",
+        "beginnerParagraph" : "Grammatikani, talaffuzni va yozishni o'rganing.",
+        "elementaryParagraph" : "To'liq ingliz tili kursi: Ingliz tili grammatikasi, nutq, talaffuz va yozish.",
+        "preInterParagraph" : "To'liq ingliz tili kursi: Ingliz tili grammatikasi, nutq, talaffuz va yozish.",
+        "interParagraph" : "To'liq ingliz tili kursi: Ingliz tili grammatikasi, nutq, talaffuz va yozish."
+    },
+    "certificate": {
+        "title" : "Qo'lga kiritilgan sertifikatlar",
+        "pronounciation" : "Ingliz tili talaffuzi bo'yicha master-klass",
+        "fluency" : "Ilg'or ingliz tilini bilish To'liq qo'llanma",
+        "downloadBtn" : "Yuklab olish"
+    },
+    "settings": {
+        "title" : "Sozlamalar",
+        "profile" : "Profil",
+        "profileParagraph" : "Shaxsiy maʼlumotlaringiz va hisobingiz\nxavfsizlik sozlamalari.",
+        "changeBtn" : "O'zgartirish",
+        "deleteBtn" : "O'chirish",
+        "inputName" : "Ism", 
+        "inputEmail" : "El. Pochta",
+        "inputPassword" : "Parol",
+        "language" : "Til",
+        "languageParagraph" : "Tilingizni sozlang",
+        "theme" : "Tizim rangi",
+        "themeParagraph" : "Tizim uchun afzal ranglarni tanlang",
+        "saveBtn" : "Saqlash"
+    }
+}

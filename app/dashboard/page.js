@@ -1,14 +1,10 @@
 "use client";
+import React from 'react';
 import { useEffect, useState } from 'react';
 import styles from '../../styles/Dashboard.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
-<<<<<<< HEAD
-import beginner from '../../public/beginner.svg';
-=======
-import hello from '../../public/hello.png';
 import beginner from '../../public/beginner.png';
->>>>>>> 2a3fed1daf6a3973174ad44345a1e1fe2268ca91
 import copy from '../../public/copy.svg';
 import copy2 from '../../public/copy2.svg';
 import time from '../../public/time.svg';
@@ -20,11 +16,23 @@ import book from '../../public/book.jpg';
 import kid from '../../public/kid.jpg';
 import arrow from '../../public/arrow.svg';
 import { useTheme } from '../context/ThemeСontext/theme';
+import { useTranslation } from 'react-i18next';
 
 export default function Dashboard() {
   const [name, setName] = useState('');
   const {moon} = useTheme()
-   // Загрузка значений и подписка на изменения
+  const { t } = useTranslation();
+
+  const renderTextWithLineBreaks = (text) => {
+    return text.split('\n').map((aboutPage, index) => (
+        <React.Fragment key={index}>
+            {aboutPage}
+            <br />
+        </React.Fragment>
+    ));
+  };
+
+  // Загрузка значений и подписка на изменения
    useEffect(() => {
     // Функция для обновления состояния
     const updateValues = () => {
@@ -56,19 +64,15 @@ export default function Dashboard() {
       <div className={styles.dashboard}> 
         <div className={styles.meet}>
           <div className={styles.text}>
-          <h1>Hello, {name}!</h1>
-          <p>Welcome to your personal account - learn, track your progress <br/> and reach new heights in English with Grin.uz!</p>
+          <h1>{t("dashboard.title")}, {name}!</h1>
+          <p>{renderTextWithLineBreaks(t("dashboard.paragraph"))}</p>
           </div>
-<<<<<<< HEAD
-=======
-{/* <Image alt='hello' className={styles.hello} src={hello} /> */}
->>>>>>> 2a3fed1daf6a3973174ad44345a1e1fe2268ca91
         </div>
       <div className={styles.courses}>
-        <p>English courses and programmes</p>
+        <p>{t("dashboard.courses")}</p>
         <div className={styles.allBtn}>
           <Image alt='arrow' src={arrow}></Image>
-          <p>Show All</p>
+          <p>{t("dashboard.showBtn")}</p>
         </div>
       </div>
       <div className={styles.cards}>
@@ -77,7 +81,7 @@ export default function Dashboard() {
           <div className={styles.buttons}>
             <div className={styles.lessons}>
               <Image alt='copy' src={moon ? copy2 : copy}></Image>
-              <p>18 Lesson</p>
+              <p>18 {t("dashboard.lessons")}</p>
             </div>
             <div className={styles.time}>
               <Image alt='time' src={moon ? time2 : time}></Image>
@@ -89,14 +93,14 @@ export default function Dashboard() {
             </div>
           </div>
           <div className={styles.title}>
-            <p>The English Master Course: <br/> English Grammar</p>
+            <p>{t("dashboard.course")}</p>
           </div>
           <div className={styles.person}>
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
           
-          <Link href='/courses' className={styles.cardBtn}>Join now</Link>
+          <Link href='/courses' className={styles.cardBtn}>{t("dashboard.joinBtn")}</Link>
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={book}></Image>
@@ -115,13 +119,13 @@ export default function Dashboard() {
             </div>
           </div>
           <div className={styles.title}>
-            <p>The English Master Course: <br/> English Grammar</p>
+            <p>{t("dashboard.course")}</p>
           </div>
           <div className={styles.person}>
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <Link href='/courses' className={styles.cardBtn}>  Join now  </Link>
+          <Link href='/courses' className={styles.cardBtn}>{t("dashboard.joinBtn")}</Link>
         </div>
         <div className={styles.card}>
           <Image alt='beginner' className={styles.cardImg} src={kid}></Image>
@@ -140,13 +144,13 @@ export default function Dashboard() {
             </div>
           </div>
           <div className={styles.title}>
-            <p>The English Master Course: <br/> English Grammar</p>
+            <p>{t("dashboard.course")}</p>
           </div>
           <div className={styles.person}>
             <Image alt='person' src={person}></Image>
             <p>Mr Samira</p>
           </div>
-          <Link href='/courses' className={styles.cardBtn}>  Join now  </Link>
+          <Link href='/courses' className={styles.cardBtn}>{t("dashboard.joinBtn")}</Link>
         </div>
       </div>
       </div>

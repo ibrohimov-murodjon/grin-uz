@@ -1,9 +1,12 @@
 "use client";
+import React from "react";
 import { useTheme } from "../context/ThemeСontext/theme";
 import { useState, useRef, useEffect } from "react";
 import { useProfile } from "../context/ProfileContext";
 import styles from "../../styles/settings.module.css";
 import Image from "next/image";
+import Language from "@/components/language/language";
+import { useTranslation } from "react-i18next";
 
 export default function Settings() {
 
@@ -13,6 +16,7 @@ export default function Settings() {
   const [password, setPassword] = useState('');
   const { profileImage, setProfileImage } = useProfile();
   const fileInputRef = useRef(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const savedName = localStorage.getItem('name');
@@ -72,15 +76,24 @@ const handleDeletePhoto = () => {
   localStorage.removeItem("profileImage");
 };
 
+const renderTextWithLineBreaks = (text) => {
+    return text.split('\n').map((aboutPage, index) => (
+        <React.Fragment key={index}>
+            {aboutPage}
+            <br />
+        </React.Fragment>
+    ));
+  };
+
   return (
     <div className={styles.settings}>
       <div className={styles.container}>
-        <h1>My Settings</h1>
+        <h1>{t("settings.title")}</h1>
         <div className={styles.profile}>
           <div className={styles.form}>
             <div className={styles.text}>
-              <h1>Profile</h1>
-              <p>Your personal information and account <br/> security settings.</p>
+              <h1>{t("settings.profile")}</h1>
+              <p>{renderTextWithLineBreaks(t("settings.profileParagraph"))}</p>
             </div>
             <div className={styles.res}>
             <div className={styles.image}>
@@ -95,15 +108,15 @@ const handleDeletePhoto = () => {
               />
               <div className={styles.buttons}>
                 <button className={styles.button} onClick={() => fileInputRef.current.click()}>
-                  Change photo
+                  {t("settings.changeBtn")}
                 </button>
                 <button className={styles.button2} onClick={handleDeletePhoto}>
-                  Delete photo
+                {t("settings.deleteBtn")}
                 </button>
               </div>
             </div>
             <div className={styles.inputs}>
-            <div className={styles.inputText}>Name</div>
+            <div className={styles.inputText}>{t("inputName")}</div>
             <input
               type="text"
               maxLength={16}
@@ -112,7 +125,7 @@ const handleDeletePhoto = () => {
               onChange={(e) => setName(e.target.value)}
               required
             />
-            <div className={styles.inputText}>Email</div>
+            <div className={styles.inputText}>{t("inputEmail")}</div>
             <input
               type="email"
               placeholder={email}
@@ -120,7 +133,7 @@ const handleDeletePhoto = () => {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <div className={styles.inputText}>Password</div>
+            <div className={styles.inputText}>{t("inputPassword")}</div>
             <input
               type="password"
               placeholder={password}
@@ -132,19 +145,17 @@ const handleDeletePhoto = () => {
           </div>
           <div className={styles.language}>
             <div className={styles.text}>
-              <h1>Language</h1>
-              <p>Customize your language</p>
+              <h1>{t("settings.language")}</h1>
+              <p>{t("settings.languageParagraph")}</p>
             </div>
             <div className={styles.languageButtons}>
-              <button>RU</button>
-              <button>EN</button>
-              <button>UZ</button>
+            <Language/>
             </div>
           </div>
           <div className={styles.theme}>
             <div className={styles.text}>
-              <h1>Theme Color</h1>
-              <p>Choose a preferred theme for the app</p>
+              <h1>{t("settings.theme")}</h1>
+              <p>{t("settings.themeParagraph")}</p>
             </div>
             <div className={styles.themeButtons}>
             {Object.keys(themes).map(themeName => (
@@ -167,7 +178,7 @@ const handleDeletePhoto = () => {
             </div>
           </div>
         </div>
-            <button className={styles.save} onClick={handleSave}>Save changes</button>
+            <button className={styles.save} onClick={handleSave}>{t("settings.saveBtn")}</button>
       </div>
     </div>
   );

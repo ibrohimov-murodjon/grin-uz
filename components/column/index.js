@@ -15,14 +15,26 @@ import certificate from '../../public/certificate.svg';
 import certificate2 from '../../public/certificate2.svg';
 import setting from '../../public/setting.svg';
 import setting2 from '../../public/setting2.svg';
+import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
 
 const Column = () => {
     const [isVisible, setIsVisible] = useState(false);
     const {currentTheme, imgColor} = useTheme(false)
+    const { t } = useTranslation();
 
     const toggleVisibility = () => {
         setIsVisible(!isVisible);
     };
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+      setIsMounted(true);
+    }, []);
+  
+    if (!isMounted) {
+      return null; // or a loading state
+    }
 
     return (
         <>
@@ -52,11 +64,11 @@ const Column = () => {
                         </div>
                     </Link>
                     <div className={styles.navbar}>
-                        <p><Image className={styles.navIcon} src={imgColor ? home2 : home} alt="home" /><Link className={styles.page} href='/dashboard'>Home</Link></p>
-                        <p><Image className={styles.navIcon} src={imgColor ? book2 : book} alt="read" /><Link className={styles.page} href='/courses'>My courses</Link></p>
-                        <p><Image className={styles.navIcon} src={imgColor ? mail2 : mail} alt="mail" /><Link className={styles.page} href='/results'>Results</Link></p>
-                        <p><Image className={styles.navIcon} src={imgColor ? certificate2 : certificate} alt="file" /><Link className={styles.page} href='/certificate'>Certificate</Link></p>
-                        <p><Image className={styles.navIcon} src={imgColor ? setting2 : setting} alt="setting" /><Link className={styles.page} href='/settings'>Settings</Link></p>
+                        <p><Image className={styles.navIcon} src={imgColor ? home2 : home} alt="home" /><Link className={styles.page} href='/dashboard'>{t("column.home")}</Link></p>
+                        <p><Image className={styles.navIcon} src={imgColor ? book2 : book} alt="read" /><Link className={styles.page} href='/courses'>{t("column.courses")}</Link></p>
+                        <p><Image className={styles.navIcon} src={imgColor ? mail2 : mail} alt="mail" /><Link className={styles.page} href='/results'>{t("column.results")} </Link></p>
+                        <p><Image className={styles.navIcon} src={imgColor ? certificate2 : certificate} alt="file" /><Link className={styles.page} href='/certificate'>{t("column.certificate")}</Link></p>
+                        <p><Image className={styles.navIcon} src={imgColor ? setting2 : setting} alt="setting" /><Link className={styles.page} href='/settings'>{t("column.settings")}</Link></p>
                     </div>
                 </div>
             </div>

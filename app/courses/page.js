@@ -1,15 +1,19 @@
+'use client'
 import styles from '../../styles/courses.module.css';
 import Link from 'next/link';
 import beginner from '../../public/courses/beginner.jpg';
 import book from '../../public/courses/book.jpg';
 import kid from '../../public/courses/kid.jpg';
 import teacher from '../../public/courses/teacher.svg';
+import { useTranslation } from 'react-i18next';
 
 export default function Courses() {
+    const { t } = useTranslation();
+    
     return (
         <div className={styles.courses}>
             <div className={styles.container}>
-                <h1>Courses</h1>
+                <h1>{t("courses.title")}</h1>
                 <div className={styles.cardsContainer}>
                     <Link href='/Beginner' className={styles.card}>
                         <img 
@@ -21,8 +25,8 @@ export default function Courses() {
                             loading="eager"
                         />
                         <div className={styles.info}>
-                            <h2>English Master Course</h2>
-                            <p>Learn grammar, pronunciation, and writing skills.</p>
+                            <h2>{t("courses.beginner")}</h2>
+                            <p>{t("courses.beginnerParagraph")}</p>
                         </div>
                     </Link>
                     <Link href='/Elementary' className={styles.card}>
@@ -36,7 +40,7 @@ export default function Courses() {
                         />
                         <div className={styles.info}>
                             <h2>Elementary</h2>
-                            <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
+                            <p>{t("courses.elementaryParagraph")}</p>
                         </div>
                     </Link>
                     <Link href='/PreIntermediate' className={styles.card}>
@@ -50,7 +54,7 @@ export default function Courses() {
                         />
                         <div className={styles.info}>
                             <h2>Pre-intermediate</h2>
-                            <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
+                            <p>{t("courses.preInterParagraph")} </p>
                         </div>
                     </Link>
                     <Link href='/intermediate' className={styles.card}>
@@ -64,7 +68,7 @@ export default function Courses() {
                         />
                         <div className={styles.info}>
                             <h2>Intermediate</h2>
-                            <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
+                            <p>{t("courses.interParagraph")}</p>
                         </div>
                     </Link>
                 </div>
@@ -72,57 +76,3 @@ export default function Courses() {
         </div>
     );
 }
-
-
-
-
-
-// import styles from '../../styles/courses.module.css';
-// import Image from 'next/image';
-// import beginner from '../../public/courses/beginner.svg';
-// import book from '../../public/courses/book.svg';
-// import kid from '../../public/courses/kid.svg';
-// import teacher from '../../public/courses/teacher.svg';
-// import Link from 'next/link';
-
-
-// export default function Courses() {
-//     return (
-//         <div className={styles.courses}>
-//             <div className={styles.container}>
-//                 <h1>Courses</h1>
-//                 <div className={styles.cardsContainer}>
-//                     <Link href='/Beginner' className={styles.card}>
-//                         <Image className={styles.image} src={beginner} alt="English Course" width={116} height={106} />
-//                         <div className={styles.info}>
-//                             <h2>English Master Course</h2>
-//                             <p>Learn grammar, pronunciation, and writing skills.</p>
-//                         </div>
-//                     </Link>
-//                     <Link href='/Elementary' className={styles.card}>
-//                     <Image className={styles.image} src={book} alt="English Course" width={116} height={106} />
-//                     <div className={styles.info}>
-//                             <h2>Elementary</h2>
-//                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
-//                         </div>
-//                     </Link>
-//                     <Link href='/PreIntermediate' className={styles.card}>
-//                     <Image className={styles.image} src={kid} alt="English Course" width={116} height={106} />
-//                     <div className={styles.info}>
-//                             <h2>Pre-intermediate</h2>
-//                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
-//                         </div>
-//                     </Link>
-//                     <Link href='/intermediate' className={styles.card}>
-//                     <Image className={styles.image} src={teacher} alt="English Course" width={116} height={106} />
-//                     <div className={styles.info}>
-//                             <h2>Intermediate</h2>
-//                             <p>A Complete English Language Course: English Grammar, Speaking, Pronunciation, and Writing.</p>
-//                         </div>
-//                     </Link>
-
-//                 </div>
-//             </div>
-//         </div>
-//     );
-// }
