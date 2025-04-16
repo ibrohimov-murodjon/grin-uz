@@ -34,10 +34,11 @@ export default function Dashboard() {
 
   // Загрузка значений и подписка на изменения
    useEffect(() => {
+
     // Функция для обновления состояния
     const updateValues = () => {
       const storedName = localStorage.getItem('name') || '';
-  
+
       setName(storedName);
     };
 
@@ -61,7 +62,7 @@ export default function Dashboard() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.dashboard}> 
+      <div className={styles.dashboard}>
         <div className={styles.meet}>
           <div className={styles.text}>
           <h1>{t("dashboard.title")}, {name}!</h1>
@@ -83,23 +84,44 @@ export default function Dashboard() {
               <Image alt='copy' src={moon ? copy2 : copy}></Image>
               <p>18 {t("dashboard.lessons")}</p>
             </div>
-            <div className={styles.time}>
-              <Image alt='time' src={moon ? time2 : time}></Image>
-              <p>1h 30m</p>
+            <div className={styles.title}>
+              <p>The English Master Course: <br /> English Grammar</p>
             </div>
-            <div className={styles.level}>
-              <Image alt='thumb' src={moon ? thumb2 : thumb}></Image>
-              <p>Beginner</p>
+            <div className={styles.person}>
+              <Image alt='person' src={person}></Image>
+              <p>Mr Samira</p>
             </div>
+
+            <Link href='/courses' className={styles.cardBtn}>Join now</Link>
           </div>
           <div className={styles.title}>
             <p>{t("dashboard.course")}</p>
           </div>
-          <div className={styles.person}>
-            <Image alt='person' src={person}></Image>
-            <p>Mr Samira</p>
+          <div className={styles.card}>
+            <Image alt='beginner' className={styles.cardImg} src={kid}></Image>
+            <div className={styles.buttons}>
+              <div className={styles.lessons}>
+                <Image alt='copy' src={moon ? copy2 : copy}></Image>
+                <p>18 Lesson</p>
+              </div>
+              <div className={styles.time}>
+                <Image alt='time' src={moon ? time2 : time}></Image>
+                <p>1h 30m</p>
+              </div>
+              <div className={styles.level}>
+                <Image alt='thumb' src={moon ? thumb2 : thumb}></Image>
+                <p>Beginner</p>
+              </div>
+            </div>
+            <div className={styles.title}>
+              <p>The English Master Course: <br /> English Grammar</p>
+            </div>
+            <div className={styles.person}>
+              <Image alt='person' src={person}></Image>
+              <p>Mr Samira</p>
+            </div>
+            <Link href='/courses' className={styles.cardBtn}>  Join now  </Link>
           </div>
-          
           <Link href='/courses' className={styles.cardBtn}>{t("dashboard.joinBtn")}</Link>
         </div>
         <div className={styles.card}>
