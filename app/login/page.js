@@ -1,30 +1,62 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import styles from '../../styles/Login.module.css';
+import styles from "../../styles/Login.module.css";
 import Image from "next/image";
-import logo from '../../public/logo.png';
+import logo from "../../public/logo.png";
+import { useAuth } from "../context/auth-context";
 
 export default function Login() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [errorMessage, setErrorMessage] = useState("");
+  const [phonenumber, setPhonenumber] = useState("");
+  const [password, setPassword] = useState("");
+  const [formError, setFormError] = useState("");
+  const { login, isLoading, error, isAuthenticated } = useAuth();
   const router = useRouter();
 
-  const handleSave = () => {
-    localStorage.setItem('name', name);
-    localStorage.setItem('email', email);
-    localStorage.setItem('password', password);
-  };
-  
-  const handleLogin = (e) => {
-    e.preventDefault();
-    if (password === "1234") {
-      router.push('/dashboard');
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.push("/dashboard");
     }
-    else {
-      setErrorMessage("Incorrect password. Please try again.");
+  }, [isAuthenticated, router]);
+
+  const handlePhoneChange = (e) => {
+    const value = e.target.value;
+    // Allow numbers, plus sign, and spaces
+    if (/^[\d+\s]*$/.test(value) || value === "") {
+      setPhonenumber(value);
+      setFormError("");
+    }
+  };
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setFormError("");
+
+    // Basic validation
+    if (!phonenumber) {
+      setFormError("Phone number is required");
+      return;
+    }
+
+    if (!password) {
+      setFormError("Password is required");
+      return;
+    }
+
+    try {
+      // Format phone number to match API requirements
+      let formattedPhone = phonenumber.trim();
+
+      // If user enters without +998, add it
+      if (!formattedPhone.startsWith("+")) {
+        formattedPhone = `+998${formattedPhone}`;
+      }
+
+      formattedPhone = formattedPhone.replace(/\s/g, "");
+
+      await login(formattedPhone, password);
+    } catch (err) {
+      console.error("Login failed:", err);
     }
   };
 
@@ -32,41 +64,48 @@ export default function Login() {
     <div className={styles.container}>
       <div className={styles.login}>
         <div className={styles.welcome}>
-          <Image className={styles.logo} src={logo} alt="Logo" />
+          <Image
+            className={styles.logo}
+            src={logo || "/placeholder.svg"}
+            alt="Logo"
+            width={80}
+            height={80}
+          />
           <h1>Welcome back</h1>
           <p>Great to have you back, let's get back to our studies.</p>
         </div>
         <form id="loginForm" className={styles.form} onSubmit={handleLogin}>
-        <div className={styles.inputText}>Name</div>
+          <div className={styles.inputText}>Phone number</div>
           <input
-            type="text"
-            placeholder="Name"
-            maxLength={16}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            type="tel"
+            placeholder="901234567"
+            value={phonenumber}
+            onChange={handlePhoneChange}
             required
-          />
-          <div className={styles.inputText}>Email</div>
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
+            disabled={isLoading}
+            className={styles.input}
           />
           <div className={styles.passwordContainer}>
-          <div className={styles.inputText}>Password</div>
+            <div className={styles.inputText}>Password</div>
             <input
               type="password"
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              disabled={isLoading}
+              className={styles.input}
             />
-            {errorMessage && <p className={styles.error}>{errorMessage}</p>}
           </div>
+
+          {(formError || error) && (
+            <p className={styles.error}>{formError || error}</p>
+          )}
+
           <div className={styles.loginButton}>
-            <button onClick={handleSave}>Log in</button>
+            <button type="submit" disabled={isLoading}>
+              {isLoading ? "Logging in..." : "Log in"}
+            </button>
           </div>
         </form>
       </div>
