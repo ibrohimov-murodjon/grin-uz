@@ -11,29 +11,30 @@
   border-radius: 50%;
   width: 40px;
   height: 40px;
-  object-fit: cover; 
+  object-fit: cover;
+  object-position: top;
 }
 
-.dropdown{
+.dropdown {
   display: flex;
   justify-content: center;
 }
 
-.dropDownElement{
+.dropDownElement {
   width: 120px;
   display: flex;
   align-items: center;
-  gap: 5px;  
+  gap: 5px;
   padding: 10px;
   border-radius: 4px;
   color: var(--text-color);
-  text-decoration: none;   
+  text-decoration: none;
   background-color: var(--sidebar-bg);
 }
-.dropDownElement:hover{
+.dropDownElement:hover {
   background-color: var(--background-color);
 }
-.dropdownContent{
+.dropdownContent {
   padding: 5px;
   border-radius: 6px;
   background-color: var(--sidebar-bg);
@@ -43,7 +44,7 @@
   flex-direction: column;
 }
 
-.dropdownImg{
+.dropdownImg {
   width: 15px;
   height: 15px;
 }

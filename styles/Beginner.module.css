@@ -1,215 +1,211 @@
-.BeginnerCourse{
-    display: flex;
-    font-family: sans-serif;
+.BeginnerCourse {
+  display: flex;
 }
 
 .container {
-    width: 100%;
-    background-color: #F4F6F8;
+  width: 100%;
+  background-color: #f4f6f8;
+  padding-left: 71px;
+  padding-right: 40px;
 }
 
 .buttons {
-    display: flex;
-    gap: 15px;
+  display: flex;
+  gap: 15px;
+  margin-top: 18px;
 }
-.lessons{
-    width: 91px;
-    height: 24px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background-color: #B1DFFC;
-    color: #57BBF8;
-    border-radius: 4px;
-    font-size: 15px;
-  }
-.time{
-    width: 78px;
-    height: 24px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background-color: #B1DFFC;
-    color: #57BBF8;
-    border-radius: 4px;
-    font-size: 15px;
+.infoBanners {
+  display: flex;
+  align-items: center;
+  background-color: #b1dffc;
+  color: #57bbf8;
+  border-radius: 4px;
+  font-size: 15px;
+  padding: 2.5px 8px;
+  gap: 4px
 }
-.level{
-    width: 91px;
-    height: 24px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background-color: #B1DFFC;
-    color: #57BBF8;
-    border-radius: 4px;
-    font-size: 15px;
-  }
 .video {
-    
-    height: 700px;
-    margin: 50px 100px 50px 100px;
+  height: 700px;
 }
-/* .video iframe {
-    width: 100%;
-    
-} */
 .steps {
-    /* width: 1014px; */
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    padding-top: 25px;
+  /* width: 1014px; */
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 25px;
 }
 .stepOne {
-    width: 133px;
-    height: 40px;
-    padding: 8px;
-    background-color: #F4F6F8;
-    color: #0499F5;
-    border: none;
-    border-radius: 5px;
-    border: solid rgb(77, 172, 250);
-    cursor: pointer;
-} 
+  width: 133px;
+  height: 40px;
+  padding: 8px;
+  background-color: #f4f6f8;
+  color: #0499f5;
+  border: none;
+  border-radius: 5px;
+  border: solid rgb(77, 172, 250);
+  cursor: pointer;
+}
 .step {
-    width: 133px;
-    height: 40px;
-    padding: 8px;
-    background-color: #0499F5;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-} 
+  width: 133px;
+  height: 40px;
+  padding: 8px;
+  background-color: #0499f5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
 .section {
-    /* width: 1100px; */
-    padding: 50px 100px;
+  /* width: 1100px; */
+  /* padding: 50px 100px; */
+  padding-top: 150px;
+  padding-bottom: 45px;
+}
+.section p {
+  padding-top: 14px;
+  padding-bottom: 24px;
+}
+.playIcon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.playIcon a {
+  font-weight: 700;
+}
+.moduleInfo{
+    display: flex;
+    flex-direction: column;
+}
+.moduleInfo span{
+    font-size: 14px;
+    font-weight: 500;
+    padding-top: 8px;
+    padding-left: 4px;
 }
 .getting {
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 8px;
+  align-items: center;
+}
+.arrow{
+    
 }
 
 .info {
-    padding: 30px 100px;
+  padding-bottom: 20px;
 }
 .getting a {
-    font-size: 20px;
-    text-decoration: none;
-    color: #0499F5;
+  font-size: 20px;
+  text-decoration: none;
+  color: #0499f5;
 }
 .line {
-    width: 1000px;
-    height: 4px;
-    background-color: black;
+  width: 1000px;
+  height: 4px;
+  background-color: black;
 }
 .span {
-    font-size: 24px;
+  font-size: 24px;
 }
 
-@media(max-width: 1600px) {
-    .video {
-        height: 550px;
-    }
+@media (max-width: 1600px) {
+  .video {
+    height: 550px;
+  }
 }
 
-@media(max-width: 1200px) {
-    .container {
-        width: 100%;
-    }
-    .video {
-        
-        height: 400px;
-    }
-    /* .steps {
+@media (max-width: 1200px) {
+  .container {
+    width: 100%;
+  }
+  .video {
+    height: 400px;
+  }
+  /* .steps {
         width: 100%;
     } */
-    .section {
-        width: 100%;
-        padding: 10px;
-        
-    }
-    .sections {
-        padding: 10px;
-    }
+  .section {
+    width: 100%;
+    padding: 10px;
+  }
+  .sections {
+    padding: 10px;
+  }
 }
 
-@media(max-width: 1000px) {
-    .video {
-        height: 250px;
-    }
+@media (max-width: 1000px) {
+  .video {
+    height: 250px;
+  }
 }
 
-@media(max-width: 830px) {
-    .BeginnerCourse {
-        display: block;
-    }
-    .video {
-        height: 350px;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-    .section {
-        width: 100%;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-
-    }
-    /* .video iframe {
+@media (max-width: 830px) {
+  .BeginnerCourse {
+    display: block;
+  }
+  .video {
+    height: 350px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .section {
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  /* .video iframe {
         width: 500px;
     } */
-    .steps {
-        width: 360px;
-    }
+  .steps {
+    width: 360px;
+  }
 }
 
-@media(max-width: 620px) {
-    
-    .video {
-        padding: 10px 1px;
-        height: 260px;
-    }
-    .info {
-        padding: 30px; 
-      }
+@media (max-width: 620px) {
+  .video {
+    padding: 10px 1px;
+    height: 260px;
+  }
+  .info {
+    padding: 30px;
+  }
 }
 
-@media(max-width: 500px) {
-    .video {
-        height: 260px;
-        margin: 30px 90px;
-    } 
+@media (max-width: 500px) {
+  .video {
+    height: 260px;
+    margin: 30px 90px;
+  }
 }
 
-@media(max-width: 430px) {
-    
-    .video {
-        width: 300px;
-        /* height: 190px; */
-        margin: 0;
-        padding: 40px;
-    }
-   
-    .steps {
-        width: 280px;
-    }
-    .stepOne {
-        width: 100px;
-    }
-    .step {
-        width: 100px;
-    }
+@media (max-width: 430px) {
+  .video {
+    width: 300px;
+    /* height: 190px; */
+    margin: 0;
+    padding: 40px;
+  }
+
+  .steps {
+    width: 280px;
+  }
+  .stepOne {
+    width: 100px;
+  }
+  .step {
+    width: 100px;
+  }
 }
 
-@media(max-width: 380px) {
-    .video {
-        width: 260px;
-
-    }
+@media (max-width: 380px) {
+  .video {
+    width: 260px;
+  }
 }

@@ -19,21 +19,11 @@ export function AuthProvider({ children }) {
         const token = localStorage.getItem("token");
         const savedUserData = localStorage.getItem("user");
 
-        console.log(
-          "Checking auth - Token exists:",
-          !!token,
-          "User data exists:",
-          !!savedUserData
-        );
 
         if (token && savedUserData) {
           try {
             const savedUser = JSON.parse(savedUserData);
-            console.log(
-              "Setting user from localStorage:",
-              savedUser.fullname || savedUser.id
-            );
-
+      
             setUser(savedUser);
           } catch (parseError) {
             console.error("Error parsing saved user data:", parseError);
@@ -52,7 +42,6 @@ export function AuthProvider({ children }) {
         setUser(null);
       } finally {
         setIsInitialized(true);
-        console.log("Auth initialization completed");
       }
     };
 
@@ -77,7 +66,6 @@ export function AuthProvider({ children }) {
       setUser(data);
       setIsLoading(false);
 
-      console.log("Login successful, user set:", data.fullname || data.id);
 
       router.push("/dashboard");
 
@@ -101,7 +89,6 @@ export function AuthProvider({ children }) {
   };
 
   const logout = () => {
-    console.log("Logging out user");
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     setUser(null);

@@ -1,20 +1,18 @@
-.container{
+.container {
   width: 100%;
   height: 100vh;
   display: flex;
-  font-family: sans-serif;
 }
 
-.dashboard{
+.dashboard {
   width: 100%;
-  height: 100vh;
+  height: 120vh;
   background-color: var(--background-color);
   padding: 20px 65px 0 80px;
 }
 
-.meet{
+.meet {
   width: 100%;
-  height: 300px;
   background-color: var(--button-color);
   color: white;
   border-radius: 15px;
@@ -22,17 +20,22 @@
   justify-content: space-between;
 }
 
-.text{
+.text {
+  width: 50%;
   padding: 20px;
 }
 
-.hello{
+.text p {
+  line-height: 24px;
+}
+
+.hello {
   margin: 5px 100px 0 0;
   width: 250px;
   height: 295px;
 }
 
-.courses{
+.courses {
   height: 40px;
   display: flex;
   align-items: center;
@@ -42,52 +45,60 @@
   color: var(--text-color);
 }
 
-.allBtn{
+.allBtn {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  font-weight: 100;
-  color: #3287FE;
+  font-weight: 400;
+  color: #3287fe;
   gap: 5px;
+  font-size: 16px;
 }
 
-.meet h1{
+.meet h1 {
   margin-bottom: 10px;
   font-size: 50px;
 }
 
-.levels{
+.levels {
   margin-top: 50px;
   display: flex;
   gap: 46px;
 }
 
-.cards{
+.cards {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
 }
 
-.card{
+.card {
   border-radius: 12px;
   background-color: var(--sidebar-bg);
   width: 325px;
-  height: 414px;
   display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  flex-direction: column;  
+  flex-direction: column;
   color: var(--text-color);
+  padding: 18px 14px;
+  box-shadow: 0px 5px 4px 2px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
 }
 
-.buttons{
-  width: 293px;
+.card:hover {
+  transform: scale(1.03);
+  transition: transform 0.3s ease-in-out;
+}
+
+.buttons {
+  width: 100%;
   height: 24px;
   display: flex;
   justify-content: space-around;
+  margin-top: 10px;
 }
 
-.lessons{
+.lessons {
   width: 91px;
   height: 24px;
   display: flex;
@@ -99,7 +110,7 @@
   font-size: 15px;
 }
 
-.time{
+.time {
   width: 78px;
   height: 24px;
   display: flex;
@@ -111,7 +122,7 @@
   font-size: 15px;
 }
 
-.level{
+.level {
   width: 91px;
   height: 24px;
   display: flex;
@@ -123,15 +134,17 @@
   font-size: 15px;
 }
 
-.title{
+.title {
   width: 100%;
-  margin-left: 50px;
   font-weight: 700;
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 
-.desc{}
+.desc {
+}
 
-.person{
+.person {
   width: 96px;
   height: 24px;
   display: flex;
@@ -141,196 +154,180 @@
   margin-right: 180px;
 }
 
-.cardBtn{
-  width: 293px;
+.cardBtn {
+  width: 100%;
   height: 32px;
-  background-color: #0499F5;
+  background-color: #0499f5;
   color: white;
   font-size: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 4px;
-  border: 1px solid #0499F5;
+  border: 1px solid #0499f5;
   text-decoration: none;
-  
+  margin-top: 16px;
 }
 
-.join{
+.join {
   color: white;
   text-decoration: none;
 }
 
-.cardImg{
+.cardImg {
   border-radius: 10px;
   width: 293px;
   height: 180px;
 }
 
-.icon{
+.icon {
   width: 21px;
   height: 21px;
   background-repeat: no-repeat;
   background-position: center;
-  background-image: url('../public/compass.svg');
+  background-image: url("../public/compass.svg");
   transition: background-image 0.3s ease;
 }
 
 .button:hover .icon {
-  background-image: url('../public/compass2.svg');
-}
-.cardBtn:hover{
-    width: 293px;
-    height: 32px;
-    background-color: #009dff;
-    color: white;
-    font-size: 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 4px;
-    border: 1px solid #009dff;
-    cursor: pointer;
-    
+  background-image: url("../public/compass2.svg");
 }
 
-
-
-@media (max-width: 1433px){
-  .levels{
+@media (max-width: 1433px) {
+  .levels {
     gap: 30px;
   }
-  .cards{
+  .cards {
     justify-content: center;
     gap: 25px;
   }
 }
 
-@media (max-width:1015px){
-  .cards{
+@media (max-width: 1015px) {
+  .cards {
     gap: 20px;
   }
 }
 
-@media (max-width:1003px){
-  .cards{
+@media (max-width: 1003px) {
+  .cards {
     gap: 15px;
   }
 }
 
-@media (max-width: 997px){
-  .dashboard{
+@media (max-width: 997px) {
+  .dashboard {
     padding: 10px;
   }
-  .cards{
+  .cards {
     justify-content: space-between;
   }
 }
 
-@media (max-width: 920px){
-  .hello{
+@media (max-width: 920px) {
+  .hello {
     margin: 5px 20px;
   }
-  .cards{
+  .cards {
     justify-content: space-around;
   }
 }
 
-@media (max-width: 884px){
-  .cards{
+@media (max-width: 884px) {
+  .cards {
     gap: 10px;
   }
 }
 
-@media (max-width: 830px){
-  .container{
+@media (max-width: 830px) {
+  .container {
     display: block;
   }
-  .dashboard{
+  .dashboard {
     width: 100%;
     padding: 20px;
   }
-  .cards{
+  .cards {
     justify-content: center;
   }
 }
-@media (max-width: 600px){
-  .levels{
+@media (max-width: 600px) {
+  .levels {
     justify-content: center;
     flex-wrap: wrap;
   }
 }
 
-@media (max-width:640){
-  .text{
+@media (max-width: 640) {
+  .text {
     padding: 20px 0 20px 20px;
     font-size: 15px;
   }
 }
 
-@media (max-width:640px){
-  .text{
+@media (max-width: 640px) {
+  .text {
     padding: 20px;
     font-size: 20px;
   }
-  .hello{
+  .hello {
     display: none;
   }
-  .meet{
+  .meet {
     height: 200px;
     /* width: 330px; */
     /* margin-left: 85px; */
   }
-  .text h1{
+  .text h1 {
     font-size: 35px;
   }
 }
-@media (max-width:484px){
-  .text h1{
+@media (max-width: 484px) {
+  .text h1 {
     font-size: 35px;
   }
-  .text{
+  .text {
     padding: 20px 20px 20px 20px;
     font-size: 15px;
   }
-  .hello{
+  .hello {
     display: none;
   }
-  .meet{
+  .meet {
     height: 230px;
     width: 330px;
   }
-  .courses{
+  .courses {
     font-size: 12px;
     justify-content: flex-start;
   }
-  .dashboard{
+  .dashboard {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 }
-@media (max-width:400px){
-  .text h1{
+@media (max-width: 400px) {
+  .text h1 {
     font-size: 35px;
   }
-  .text{
+  .text {
     padding: 20px 20px 20px 20px;
     font-size: 15px;
   }
-  .hello{
+  .hello {
     display: none;
   }
-  .meet{
+  .meet {
     height: 230px;
     width: 320px;
     margin-left: 20px;
   }
-  .courses{
+  .courses {
     margin-left: 60px;
     justify-content: flex-start;
   }
-  .allBtn{
+  .allBtn {
     margin-right: 50px;
     font-size: 15px;
   }

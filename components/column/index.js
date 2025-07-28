@@ -18,6 +18,19 @@ import setting2 from "../../public/setting2.svg";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 
+const aside = [
+  { icon: home, icon2: home2, title: "home", href: "/dashboard" },
+  { icon: book, icon2: book2, title: "courses", href: "/courses" },
+  { icon: mail, icon2: mail2, title: "results", href: "/results" },
+  {
+    icon: certificate,
+    icon2: certificate2,
+    title: "certificate",
+    href: "/certificate",
+  },
+  { icon: setting, icon2: setting2, title: "settings", href: "/settings" },
+];
+
 const Column = () => {
   const [isVisible, setIsVisible] = useState(false);
   const { currentTheme, imgColor } = useTheme(false);
@@ -70,56 +83,20 @@ const Column = () => {
             </div>
           </Link>
           <div className={styles.navbar}>
-            <p>
-              <Image
-                className={styles.navIcon}
-                src={imgColor ? home2 : home}
-                alt="home"
-              />
-              <Link className={styles.page} href="/dashboard">
-                {t("column.home")}
-              </Link>
-            </p>
-            <p>
-              <Image
-                className={styles.navIcon}
-                src={imgColor ? book2 : book}
-                alt="read"
-              />
-              <Link className={styles.page} href="/courses">
-                {t("column.courses")}
-              </Link>
-            </p>
-            <p>
-              <Image
-                className={styles.navIcon}
-                src={imgColor ? mail2 : mail}
-                alt="mail"
-              />
-              <Link className={styles.page} href="/results">
-                {t("column.results")}{" "}
-              </Link>
-            </p>
-            <p>
-              <Image
-                className={styles.navIcon}
-                src={imgColor ? certificate2 : certificate}
-                alt="file"
-              />
-              <Link className={styles.page} href="/certificate">
-                {t("column.certificate")}
-              </Link>
-            </p>
-            <p>
-              <Image
-                className={styles.navIcon}
-                src={imgColor ? setting2 : setting}
-                alt="setting"
-              />
-              <Link className={styles.page} href="/settings">
-                {t("column.settings")}
-              </Link>
-            </p>
+            {aside.map((item) => (
+              <div key={item.title}>
+                <p>
+                  <Image
+                    className={styles.navIcon}
+                    src={imgColor ? item.icon2 : item.icon}
+                    alt={item.title}
+                  />
+                  <Link className={styles.page} href={item.href}>
+                    {t(`column.${item.title}`)}
+                  </Link>
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

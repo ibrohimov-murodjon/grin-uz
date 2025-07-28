@@ -1,4 +1,5 @@
-body{
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
@@ -7,9 +8,9 @@ body{
   --background-color: #f0f0f0;
   --text-color: #000000;
   --sidebar-bg: #ffffff;
-  --main-bg: #F4F6F8;
-  --contrast-text: #57BBF8;
-  --contrast-bg: #B1DFFC;
+  --main-bg: #f4f6f8;
+  --contrast-text: #57bbf8;
+  --contrast-bg: #b1dffc;
   --button-border: #000000;
 }
 .dark {
@@ -17,24 +18,28 @@ body{
   --text-color: #ffffff;
   --sidebar-bg: #2d2d2d;
   --main-bg: #1a1a1a;
-  --contrast-text: #B1DFFC;
-  --contrast-bg: #57BBF8;
+  --contrast-text: #b1dffc;
+  --contrast-bg: #57bbf8;
   --button-border: #ffffff;
 }
 
-.body{
+.body {
   width: 100%;
   display: flex;
-  font-family: sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
-.content{
+.content {
   width: 100%;
   display: flex;
   flex-direction: column;
 }
 
-.aside{
+.aside {
   height: 112vh;
   background-color: var(--sidebar-bg);
+}
+
+a {
+  text-decoration: none;
 }

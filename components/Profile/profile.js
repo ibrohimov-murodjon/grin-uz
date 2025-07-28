@@ -61,8 +61,6 @@ export default function Profile() {
     };
   }, []);
 
-  console.log("👤 Current user:", user);
-
   return (
     <div className={styles.dropdown} ref={dropdownRef}>
       <div onClick={toggleDropdown} className={styles.profile}>

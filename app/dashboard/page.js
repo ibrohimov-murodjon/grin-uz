@@ -20,7 +20,8 @@ import kid from "../../public/kid.jpg";
 import arrow from "../../public/arrow.svg";
 import { useTheme } from "../context/ThemeСontext/theme";
 import { useTranslation } from "react-i18next";
-import { getAllCourses } from "../api/courses";
+import { getCoursesOfStudent } from "../api/courses";
+import slugify from "@/utils/slugify";
 
 export default function Dashboard() {
   const { user, isAuthenticated, isInitialized, logout } = useAuth();
@@ -29,19 +30,22 @@ export default function Dashboard() {
   const { moon } = useTheme();
   const { t } = useTranslation();
 
+  const isAdmin = user?.role === "admin";
+  const queryKey = isAdmin ? ["allCourses"] : ["studentCourses"];
+
   const {
     data: coursesData,
     isLoading: coursesLoading,
     error: coursesError,
     refetch: refetchCourses,
   } = useQuery({
-    queryKey: ["courses"],
-    queryFn: getAllCourses,
+    queryKey,
+    queryFn: getCoursesOfStudent,
     enabled: isAuthenticated,
     retry: 2,
     staleTime: 5 * 60 * 1000,
   });
-
+  console.log(coursesData, "dashboard courses");
   useEffect(() => {
     if (isInitialized && !isAuthenticated) {
       router.push("/login");
@@ -98,9 +102,7 @@ export default function Dashboard() {
     };
   }, []);
 
-  const courses = coursesData?.data?.data || [];
-
-  console.log(coursesData);
+  const courses = coursesData?.data || [];
 
   return (
     <div className={styles.container}>
@@ -121,8 +123,12 @@ export default function Dashboard() {
           </Link>
         </div>
         <div className={styles.cards}>
-          {courses.map((course) => (
-            <div className={styles.card} key={course.id}>
+          {courses.map((course, idx) => (
+            <div
+              className={styles.card}
+              key={idx}
+              onClick={() => router.push(`/course/${slugify(course.title)}`)}
+            >
               <Image
                 alt="beginner"
                 className={styles.cardImg}
@@ -133,7 +139,7 @@ export default function Dashboard() {
               <div className={styles.buttons}>
                 <div className={styles.lessons}>
                   <Image alt="copy" src={moon ? copy2 : copy}></Image>
-                  <p>{course.videoLessonCount}</p>
+                  <p>{course.videoLessonCount} Lesson</p>
                 </div>
                 <div className={styles.time}>
                   <Image alt="time" src={moon ? time2 : time}></Image>
@@ -154,9 +160,9 @@ export default function Dashboard() {
               <div>
                 <p>{course?.description}</p>
               </div>
-              <Link href="/courses" className={styles.cardBtn}>
+              <div className={styles.cardBtn} style={{ cursor: "pointer" }}>
                 {t("dashboard.joinBtn")}
-              </Link>
+              </div>
             </div>
           ))}
         </div>
