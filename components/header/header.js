@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import Profile from "../profile/profile";
+import Profile from "../Profile/profile";
 import logo from "../../public/logo.svg";
-import styles from "../../styles/header.module.css";
+import styles from "../../styles/Header.module.css";
 
 export default function Header() {
   return (
