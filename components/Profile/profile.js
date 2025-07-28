@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useProfile } from "../../app/context/ProfileContext";
 import Image from "next/image";
-import styles from "../../styles/profile.module.css";
+import styles from "../../styles/Profile.module.css";
 import Link from "next/link";
 import settings from "../../public/settings.svg";
 import settings2 from "../../public/settings2.svg";
