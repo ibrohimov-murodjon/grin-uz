@@ -98,13 +98,13 @@ export function AuthProvider({ children }) {
   const isAuthenticated = !!user;
 
   useEffect(() => {
-    console.log("Auth state:", {
-      hasUser: !!user,
-      isAuthenticated,
-      isInitialized,
-      isLoading,
-      userName: user?.fullname || user?.id || "none",
-    });
+    // console.log("Auth state:", {
+    //   hasUser: !!user,
+    //   isAuthenticated,
+    //   isInitialized,
+    //   isLoading,
+    //   userName: user?.fullname || user?.id || "none",
+    // });
   }, [user, isAuthenticated, isInitialized, isLoading]);
 
   const value = {

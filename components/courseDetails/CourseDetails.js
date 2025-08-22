@@ -20,17 +20,15 @@ export default function CourseDetails({ courseId }) {
   });
 
   const [currentLesson, setCurrentLesson] = useState(0);
-
+  const [openModules, setOpenModules] = useState({});
   if (isLoading) return <div>Loading...</div>;
   if (error || !data) return <div>Course not found</div>;
 
   // Flatten all lessons from all modules
   const lessons = data.modules?.flatMap((module) => module.lessons) || [];
 
-  // ...existing code...
   const getLessonVideoId = (lesson) => {
     if (!lesson) return "";
-    // Try to get external_id from lesson.src
     if (
       lesson.src &&
       typeof lesson.src.external_id === "string" &&
@@ -38,16 +36,14 @@ export default function CourseDetails({ courseId }) {
     ) {
       return lesson.src.external_id;
     }
-    // Fallback: check if external_id is directly on lesson
     if (typeof lesson.external_id === "string" && lesson.external_id) {
       return lesson.external_id;
     }
     return "";
   };
-  // ...existing code...
 
   const currentLessonVideoId = getLessonVideoId(lessons[currentLesson]);
-  console.log(lessons);
+
   const handleNext = () => {
     if (currentLesson < lessons.length - 1) {
       setCurrentLesson(currentLesson + 1);
@@ -59,6 +55,28 @@ export default function CourseDetails({ courseId }) {
       setCurrentLesson(currentLesson - 1);
     }
   };
+
+  const handleToggleModule = (moduleId) => {
+    setOpenModules((prev) => ({
+      ...prev,
+      [moduleId]: !prev[moduleId],
+    }));
+  };
+
+  const parseDuration = (durationStr) => {
+    if (!durationStr) return 0;
+    const [min, sec] = durationStr.split(":").map(Number);
+    return min * 60 + sec;
+  };
+
+  const getModuleDuration = (lessons) => {
+    const totalSeconds = lessons.reduce((acc, lesson) => {
+      return acc + parseDuration(lesson.duration);
+    }, 0);
+    return Math.round(totalSeconds / 60);
+  };
+
+  console.log(data, "course");
 
   return (
     <div className={styles.BeginnerCourse}>
@@ -74,7 +92,6 @@ export default function CourseDetails({ courseId }) {
             </div>
             <div className={styles.infoBanners}>
               <Image alt="time" src={time} />
-              {/* You can sum durations here if needed */}
               <p>{data.duration || "N/A"}</p>
             </div>
             <div className={styles.infoBanners}>
@@ -87,7 +104,7 @@ export default function CourseDetails({ courseId }) {
           {lessons.length > 0 && currentLessonVideoId ? (
             <KinescopePlayer
               className={styles.player}
-              videoId={"7764cdca-04aa-443a-99c4-1b351902b5bf"}
+              videoId={currentLessonVideoId}
               controls
               width="100%"
               height="100%"
@@ -121,26 +138,102 @@ export default function CourseDetails({ courseId }) {
             {data.modules?.length || 0} modules - {lessons.length} lessons
           </p>
           <div className={styles.sections}>
-            {data.modules?.map((module) => (
+            {[...(data.modules || [])].reverse().map((module) => (
               <div key={module.id} className={styles.lessonContainer}>
-                <div className={styles.getting}>
+                <div
+                  className={styles.getting}
+                  onClick={() => handleToggleModule(module.id)}
+                >
                   <div className={styles.moduleInfo}>
-                    <div className={styles.playIcon}>
+                    <div
+                      className={styles.playIcon}
+                      style={{ cursor: "pointer" }}
+                    >
                       <Image alt="thumb" src={playIcon} />
-                      <a href="#">{module.title}</a>
+                      <a>{module.title}</a>
                     </div>
                     <span>
                       {module.lessons?.length || 0} lesson
                       {module.lessons?.length !== 1 ? "s" : ""}
                     </span>
                   </div>
-                  <Image
-                    className={styles.arrow}
-                    width={16}
-                    alt="arrow"
-                    src={arrowDown}
-                  />
+                  <div className={styles.videoDuration}>
+                    <span>{getModuleDuration(module.lessons)} min</span>
+                    <Image
+                      className={styles.arrow}
+                      width={16}
+                      alt="arrow"
+                      src={arrowDown}
+                      style={{
+                        transform: openModules[module.id]
+                          ? "rotate(180deg)"
+                          : "rotate(0deg)",
+                        transition: "transform 0.2s",
+                        cursor: "pointer",
+                      }}
+                    />
+                  </div>
                 </div>
+                {openModules[module.id] && (
+                  <div className={styles.moduleLessons}>
+                    {module.lessons?.map((lesson) => {
+                      const lessonIndex = lessons.findIndex(
+                        (l) => l.id === lesson.id
+                      );
+                      return (
+                        <div
+                          key={lesson.id}
+                          className={`${styles.lessonItem} ${
+                            currentLesson === lessonIndex
+                              ? styles.activeLesson
+                              : ""
+                          }`}
+                          onClick={() => setCurrentLesson(lessonIndex)}
+                        >
+                          <div className={styles.lessonInfo}>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="18"
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="#BFC0C4"
+                              stroke="#BFC0C4"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="lucide lucide-play-icon lucide-play"
+                            >
+                              <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+                            </svg>
+                            <span className={styles.lessonTitle}>
+                              {lesson.title}
+                            </span>
+                          </div>
+                          <div className={styles.lessonInfo}>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="#BFC0C4"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="lucide lucide-monitor-play-icon lucide-monitor-play"
+                            >
+                              <path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" />
+                              <path d="M12 17v4" />
+                              <path d="M8 21h8" />
+                              <rect x="2" y="3" width="20" height="14" rx="2" />
+                            </svg>
+                            <span>{lesson.duration}</span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
                 <div
                   style={{
                     width: "100%",

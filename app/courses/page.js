@@ -27,12 +27,11 @@ export default function Courses() {
     queryKey,
     queryFn,
     retry: 2,
-    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
-    refetchOnWindowFocus: false, // Don't refetch when window gains focus
+    staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
   });
 
   const courses = allCourses?.data || [];
-  console.log(courses, "all courses");
 
   return (
     <div className={styles.courses}>
