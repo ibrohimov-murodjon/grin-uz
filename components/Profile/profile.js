@@ -20,7 +20,6 @@ export default function Profile() {
   const { currentTheme, imgColor } = useTheme(false);
 
   useEffect(() => {
-    // Доступ к localStorage только на клиентской стороне
     if (typeof window !== "undefined") {
       setName(localStorage.getItem("name"));
     }
@@ -30,28 +29,27 @@ export default function Profile() {
     setIsOpen(!isOpen);
   };
 
-  // This function only closes the dropdown, no logout
   const closeDropdown = () => {
     setIsOpen(false);
   };
 
   // Separate function specifically for logout
   const handleLogout = (e) => {
-    e.preventDefault(); // Prevent the Link navigation
+    e.preventDefault();
     console.log("🚪 User clicked logout button");
-    closeDropdown(); // Close the dropdown first
-    logout(); // Then logout
+    closeDropdown();
+    logout();
   };
 
   // Handle clicking on settings link
   const handleSettingsClick = () => {
-    closeDropdown(); // Just close the dropdown, no logout
+    closeDropdown();
   };
 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        closeDropdown(); // Only close dropdown, no logout
+        closeDropdown();
       }
     };
 

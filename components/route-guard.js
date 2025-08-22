@@ -13,13 +13,13 @@ export default function RouteGuard({ children }) {
   const isNavigating = useRef(false);
 
   useEffect(() => {
-    console.log("RouteGuard check:", {
-      pathname,
-      isAuthenticated,
-      isInitialized,
-      isLoading,
-      previousAuthState: previousAuthState.current,
-    });
+    // console.log("RouteGuard check:", {
+    //   pathname,
+    //   isAuthenticated,
+    //   isInitialized,
+    //   isLoading,
+    //   previousAuthState: previousAuthState.current,
+    // });
 
     if (!isInitialized) {
       console.log("Still initializing, waiting...");

@@ -1,5 +1,11 @@
 .BeginnerCourse {
   display: flex;
+  color: #2a2b3f;
+}
+
+.sections {
+  border: 2px solid #bfc0c4;
+  border-radius: 10px;
 }
 
 .container {
@@ -22,7 +28,7 @@
   border-radius: 4px;
   font-size: 15px;
   padding: 2.5px 8px;
-  gap: 4px
+  gap: 4px;
 }
 .video {
   height: 700px;
@@ -65,7 +71,8 @@
   padding-top: 14px;
   padding-bottom: 24px;
 }
-.playIcon {
+.playIcon,
+.lessonInfo {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -73,25 +80,24 @@
 .playIcon a {
   font-weight: 700;
 }
-.moduleInfo{
-    display: flex;
-    flex-direction: column;
+.moduleInfo {
+  display: flex;
+  flex-direction: column;
 }
-.moduleInfo span{
-    font-size: 14px;
-    font-weight: 500;
-    padding-top: 8px;
-    padding-left: 4px;
+.moduleInfo span {
+  font-size: 14px;
+  font-weight: 500;
+  padding-top: 8px;
+  padding-left: 4px;
 }
 .getting {
   cursor: pointer;
   display: flex;
   justify-content: space-between;
-  padding: 24px 8px;
+  padding: 24px 12px;
   align-items: center;
 }
-.arrow{
-    
+.arrow {
 }
 
 .info {
@@ -109,6 +115,48 @@
 }
 .span {
   font-size: 24px;
+}
+
+.videoDuration {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.videoDuration span {
+  font-weight: 600;
+}
+
+.moduleLessons {
+}
+
+.lessonItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 20px;
+  transform: all 0.5s ease-in-out;
+}
+
+.lessonTitle {
+  font-weight: 600;
+}
+
+.activeLesson {
+  background-color: #d1d2e0;
+}
+
+.lessonItem:hover {
+  background-color: #d1d2e0;
+}
+
+.lessonItem:hover svg {
+  stroke: #2a2b3f;
+}
+
+.lessonItem:hover svg.lucide-play-icon {
+  fill: #2a2b3f;
 }
 
 @media (max-width: 1600px) {
