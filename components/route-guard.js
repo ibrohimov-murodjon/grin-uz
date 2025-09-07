@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "../app/context/auth-context";
+import LoadingSpinner from "./loader/LoadingSpinner";
 
 const PUBLIC_ROUTES = ["/login"];
 
@@ -58,17 +59,7 @@ export default function RouteGuard({ children }) {
 
   if (!isInitialized) {
     return (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-          fontSize: "18px",
-        }}
-      >
-        Loading...
-      </div>
+      <LoadingSpinner size={60} color="#3b82f6" message="Initializing..." />
     );
   }
 
@@ -79,17 +70,5 @@ export default function RouteGuard({ children }) {
   }
 
   // Show loading for unauthenticated users on protected routes
-  return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        height: "100vh",
-        fontSize: "18px",
-      }}
-    >
-      Checking authentication...
-    </div>
-  );
+  return <LoadingSpinner size={60} color="#3b82f6" message="Yuklanmoqda..." />;
 }

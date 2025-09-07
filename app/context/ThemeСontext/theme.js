@@ -26,7 +26,7 @@ export const ThemeProvider = ({ children }) => {
     },
     light: {
       name: 'Светлая',
-      background: '#F4F6F8',
+      background: '#f8f8f8',
       text: '#000000',
       sidebar: '#ffffff',
       btnColor: '#0499F5'

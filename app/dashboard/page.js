@@ -22,6 +22,7 @@ import { useTheme } from "../context/ThemeСontext/theme";
 import { useTranslation } from "react-i18next";
 import { getCoursesOfStudent } from "../api/courses";
 import slugify from "@/utils/slugify";
+import LoadingSpinner from "@/components/loader/LoadingSpinner";
 
 export default function Dashboard() {
   const { user, isAuthenticated, isInitialized, logout } = useAuth();
@@ -54,16 +55,7 @@ export default function Dashboard() {
 
   if (!isInitialized) {
     return (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
-      >
-        <p>Loading...</p>
-      </div>
+       <LoadingSpinner size={60} color="#3b82f6" message="Yuklanmoqda..." />
     );
   }
 

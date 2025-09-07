@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getAllCourses, getCoursesOfStudent } from "../../api/courses";
 import CourseDetails from "@/components/courseDetails/CourseDetails";
 import slugify from "@/utils/slugify";
+import LoadingSpinner from "@/components/loader/LoadingSpinner";
 
 export default function CoursePage() {
   const { slug } = useParams();
@@ -16,7 +17,7 @@ export default function CoursePage() {
     queryFn: getCoursesOfStudent,
   });
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return  <LoadingSpinner size={60} color="#3b82f6" message="Yuklanmoqda..." />;
   if (error) return <div>Error loading course</div>;
 
   const courses = coursesData?.data || [];
