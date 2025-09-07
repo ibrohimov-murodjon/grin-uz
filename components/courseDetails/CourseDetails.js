@@ -11,6 +11,7 @@ import playIcon from "../../public/play-icon.svg";
 import arrowDown from "../../public/arrow-down.svg";
 import { getCourseById } from "@/app/api/courses";
 import KinescopePlayer from "@kinescope/react-kinescope-player";
+import LoadingSpinner from "../loader/LoadingSpinner";
 
 export default function CourseDetails({ courseId }) {
   const { data, isLoading, error } = useQuery({
@@ -21,7 +22,10 @@ export default function CourseDetails({ courseId }) {
 
   const [currentLesson, setCurrentLesson] = useState(0);
   const [openModules, setOpenModules] = useState({});
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading)
+    return (
+      <LoadingSpinner size={60} color="#3b82f6" message="Yuklanmoqda..." />
+    );
   if (error || !data) return <div>Course not found</div>;
 
   // Flatten all lessons from all modules

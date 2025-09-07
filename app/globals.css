@@ -5,10 +5,10 @@
 }
 
 :root {
-  --background-color: #f0f0f0;
+  --background-color: #f8f8f8;
   --text-color: #000000;
   --sidebar-bg: #ffffff;
-  --main-bg: #f4f6f8;
+  --main-bg: #f8f8f8;
   --contrast-text: #57bbf8;
   --contrast-bg: #b1dffc;
   --button-border: #000000;
@@ -21,6 +21,10 @@
   --contrast-text: #b1dffc;
   --contrast-bg: #57bbf8;
   --button-border: #ffffff;
+}
+
+body {
+  background-color: #f8f8f8;
 }
 
 .body {

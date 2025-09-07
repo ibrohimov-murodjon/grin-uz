@@ -9,9 +9,22 @@ import { useAuth } from "../context/auth-context";
 export default function Login() {
   const [phonenumber, setPhonenumber] = useState("");
   const [password, setPassword] = useState("");
-  const [formError, setFormError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
   const { login, isLoading, error, isAuthenticated } = useAuth();
   const router = useRouter();
+
+  const getErrorMessage = (backendError) => {
+    const errorMap = {
+      phonenumber_or_password_invalid: "Hisob ma'lumotlari noto'g'ri",
+      phone_number_required: "Telefon raqam kiritish shart",
+      password_required: "Parol kiritish shart",
+      network_error: "Tarmoq xatosi",
+      server_error: "Server xatosi",
+    };
+
+    return errorMap[backendError] || backendError;
+  };
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -24,22 +37,34 @@ export default function Login() {
     // Allow numbers, plus sign, and spaces
     if (/^[\d+\s]*$/.test(value) || value === "") {
       setPhonenumber(value);
-      setFormError("");
+      setPhoneError("");
     }
+  };
+
+  const handlePasswordChange = (e) => {
+    setPassword(e.target.value);
+    setPasswordError("");
   };
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    setFormError("");
+    setPhoneError("");
+    setPasswordError("");
+
+    let hasError = false;
 
     // Basic validation
     if (!phonenumber) {
-      setFormError("Phone number is required");
-      return;
+      setPhoneError("Phone number is required");
+      hasError = true;
     }
 
     if (!password) {
-      setFormError("Password is required");
+      setPasswordError("Password is required");
+      hasError = true;
+    }
+
+    if (hasError) {
       return;
     }
 
@@ -73,35 +98,35 @@ export default function Login() {
           />
           <h1>Welcome back</h1>
           <p>Great to have you back, let's get back to our studies.</p>
+          <p className={styles.notFound}>{getErrorMessage(error)}</p>
         </div>
         <form id="loginForm" className={styles.form} onSubmit={handleLogin}>
           <div className={styles.inputText}>Phone number</div>
-          <input
-            type="tel"
-            placeholder="901234567"
-            value={phonenumber}
-            onChange={handlePhoneChange}
-            required
-            disabled={isLoading}
-            className={styles.input}
-          />
-          <div className={styles.passwordContainer}>
-            <div className={styles.inputText}>Password</div>
+          <div className={styles.formInput}>
+            <input
+              type="tel"
+              placeholder="901234567"
+              value={phonenumber}
+              onChange={handlePhoneChange}
+              disabled={isLoading}
+              className={phoneError ? styles.errorBorderRed : styles.input}
+              name="Telefon raqam"
+            />
+            {phoneError && <p className={styles.error}>{phoneError}</p>}
+          </div>
+          <div className={styles.inputText}>Password</div>
+          <div className={styles.formInput}>
             <input
               type="password"
               placeholder="Password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
+              onChange={handlePasswordChange}
               disabled={isLoading}
-              className={styles.input}
+              className={passwordError ? styles.errorBorderRed : styles.input}
+              name="Parol"
             />
+            {passwordError && <p className={styles.error}>{passwordError}</p>}
           </div>
-
-          {(formError || error) && (
-            <p className={styles.error}>{formError || error}</p>
-          )}
-
           <div className={styles.loginButton}>
             <button type="submit" disabled={isLoading}>
               {isLoading ? "Logging in..." : "Log in"}

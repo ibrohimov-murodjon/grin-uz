@@ -1,120 +1,136 @@
 .container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    
-  }
-  .login{
-    width: 440px;
-    height: 500px;
-    display: flex;
-    align-items: center;
-    flex-direction:  column;
-    justify-content: center;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+.login {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+  padding: 1.5rem;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+}
 
-  .logo{
-    width: 34px;
-    height: 45px;
-  }
-  
-  .welcome{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 60px;
-  }
+.logo {
+  width: 34px;
+  height: 45px;
+}
 
-  .text{
-    margin: 20px 0;
-  }
+.welcome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+}
 
+.text {
+  margin: 20px 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: rgb(220, 220, 220);
+}
+
+.form input {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #d8d6de;
+  border-radius: 5px;
+  outline: none;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  color: #6e6b7b;
+  font-size: 1rem;
+}
+
+.form input::placeholder {
+  color: #c4c4c4;
+}
+
+.form input:focus {
+  border: 1px solid #0499f5;
+}
+
+.formInput {
+  margin: 20px 0;
+}
+.showpass {
+  position: absolute;
+  top: 496px;
+  right: 550px;
+}
+
+.loginButton {
+  width: 460px;
+  margin-top: 20px;
+}
+
+.loginButton button {
+  width: 100%;
+  background-color: #0499f5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  height: 40px;
+  font-size: 15px;
+}
+
+.passwordContainer {
+  position: relative; /* Ensure the error message is positioned relative to this container */
+}
+
+.error {
+  color: red;
+  font-size: 12px; /* Smaller font size */
+  padding-top: 2px;
+}
+.errorBorderRed {
+  border: 1px solid red !important;
+}
+.notFound {
+  color: red;
+  font-size: 14px;
+  margin-top: 20px;
+  text-align: center;
+}
+.inputText {
+  color: rgb(175, 169, 169);
+  align-items: center;
+  margin-bottom: -10px;
+}
+
+@media (max-width: 400px) {
   .form {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    color: rgb(220, 220, 220);
+    width: 300px;
   }
-  
   .form input {
-    width: 440px;
-    margin: 20px 0;
-    padding: 8px;
-    border: 2px solid #0499F5;
-    border-radius: 5px;
-  }
-  
-  .showpass{
-    position: absolute;
-    top: 496px;
-    right: 550px;
-  }
-
-  .loginButton{
-    width: 460px;
-    margin-top: 50px;
-
-  }
-
-  .loginButton button {
-    width: 100%;
-    background-color: #0499F5;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    height: 40px;
-    font-size: 15px;
-  }
-
-
-  .passwordContainer {
-    position: relative; /* Ensure the error message is positioned relative to this container */
-  }
-  
-  .error {
-    position: absolute; /* Position the error message absolutely */
-    left: 0;
-    color: red;
-    font-size: 12px; /* Smaller font size */
-    margin: 0; /* Remove default margin */
-    padding: 0; /* Remove default padding */
-  }
-  .inputText{
-    color: rgb(175, 169, 169);
+    width: 300px;
     align-items: center;
-    margin-bottom: -10px;
   }
-
-  @media (max-width:400px){
-    .form{
-      width: 300px;
-      
-    }
-    .form input{
-      width: 300px;
-      align-items: center;
-    }
-    .loginButton{
-      width: 320px;
-    }
-    .welcome p{
-      text-align: center;
-    }
+  .loginButton {
+    width: 320px;
   }
-  @media (max-width:640px){
-    .form{
-      width: 300px;
-      
-    }
-    .form input{
-      width: 300px;
-      align-items: center;
-    }
-    .loginButton{
-      width: 320px;
-    }
-    
+  .welcome p {
+    text-align: center;
   }
+}
+@media (max-width: 640px) {
+  .form {
+    width: 300px;
+  }
+  .form input {
+    width: 300px;
+    align-items: center;
+  }
+  .loginButton {
+    width: 320px;
+  }
+}
