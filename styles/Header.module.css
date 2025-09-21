@@ -1,14 +1,26 @@
 .container{
     width: 100%;
     display: flex;
+    justify-content: center;
+    padding-top: 100px;
+    position: relative;
+    
+
 }
 
 .header{
-    width: 100%;
+    width: 78%;
     display: flex;
     justify-content: flex-end;
     padding: 16px;
-    background-color: var(--background-color);
+    background-color: var(--sidebar-bg);
+    position: fixed;
+    top: -1px;
+    box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+    border-radius: 20px;
+    margin-top: 10px;
+    z-index: 99;
+
 }
 
 .profile{
@@ -34,6 +46,35 @@
     margin-top: 10px;
   }
 
+.headerShadow{
+    display: block;
+    background: -webkit-linear-gradient(top, rgba(248, 248, 248, 0.95) 44%, rgba(248, 248, 248, 0.46) 73%, rgba(255, 255, 255, 0));
+    background: linear-gradient(180deg, rgba(248, 248, 248, 0.95) 44%, rgba(248, 248, 248, 0.46) 73%, rgba(255, 255, 255, 0));
+    padding-top: 2.2rem;
+    background-repeat: repeat;
+    width: 78%;
+    height: 102px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 11;
+
+}
+
+@media(max-width:1400px){
+    .header{
+        padding-right: 100px;
+    }
+    .container{
+        padding-right: 100px;
+    }
+}
+@media(max-width:1100px){
+    .container{
+        padding-right: 50px;
+    }
+}
+
 @media(max-width:830px){
     .name{
         display: block;
@@ -41,6 +82,14 @@
     .header{
         width: 100%;
         background-color: var(--sidebar-bg);
+        box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+        border-radius: 20px;
+        margin-top: 10px;
+        z-index: 99;
+
+    }
+    .headerShadow{
+        width: 100%;
     }
 }
 

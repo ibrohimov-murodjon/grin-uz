@@ -114,6 +114,12 @@
   background-color: var(--button-color);
 }
 
+@media(max-width:1300px){
+  .settings{
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 830px) {
   .container {
     padding: 0;
