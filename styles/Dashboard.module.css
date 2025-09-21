@@ -15,8 +15,8 @@
   background-color: var(--button-color);
   color: white;
   border-radius: 15px;
-  display: flex;
-  justify-content: space-between;
+  /* display: flex;
+  justify-content: space-between; */
 }
 
 .text {
@@ -140,9 +140,6 @@
   padding-bottom: 16px;
 }
 
-.desc {
-}
-
 .person {
   width: 96px;
   height: 24px;
@@ -249,22 +246,21 @@
   .cards {
     justify-content: center;
   }
+  .text{
+    width: 100%;
+  }
 }
 @media (max-width: 600px) {
   .levels {
     justify-content: center;
     flex-wrap: wrap;
   }
-}
-
-@media (max-width: 640) {
-  .text {
-    padding: 20px 0 20px 20px;
-    font-size: 15px;
+  .meet{
+    text-align: center;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 650px) {
   .text {
     padding: 20px;
     font-size: 20px;
@@ -273,7 +269,8 @@
     display: none;
   }
   .meet {
-    height: 200px;
+    text-align: center;
+    /* height: 400px; */
     /* width: 330px; */
     /* margin-left: 85px; */
   }
@@ -293,7 +290,7 @@
     display: none;
   }
   .meet {
-    height: 230px;
+    /* height: 230px; */
     width: 330px;
   }
   .courses {
@@ -318,7 +315,7 @@
     display: none;
   }
   .meet {
-    height: 230px;
+    /* height: 230px; */
     width: 320px;
     margin-left: 20px;
   }

@@ -6,6 +6,8 @@ import styles from "../../styles/Header.module.css";
 
 export default function Header() {
   return (
+    <>
+    <div className={styles.headerShadow}></div>
     <div className={styles.container}>
       <div className={styles.header}>
         <Link className={styles.name} href="/dashboard">
@@ -19,5 +21,6 @@ export default function Header() {
         </div>
       </div>
     </div>
+    </>
   );
 }
