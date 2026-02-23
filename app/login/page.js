@@ -1,87 +1,89 @@
-"use client";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import styles from "../../styles/Login.module.css";
-import Image from "next/image";
-import logo from "../../public/logo.png";
-import { useAuth } from "../context/auth-context";
+'use client';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import styles from '../../styles/Login.module.css';
+import Image from 'next/image';
+import logo from '../../public/logo.png';
+import { useAuth } from '../context/auth-context';
 
 export default function Login() {
-  const [phonenumber, setPhonenumber] = useState("");
-  const [password, setPassword] = useState("");
-  const [phoneError, setPhoneError] = useState("");
-  const [passwordError, setPasswordError] = useState("");
+  const [code, setCode] = useState(['', '', '', '', '', '']);
+  const [codeError, setCodeError] = useState('');
   const { login, isLoading, error, isAuthenticated } = useAuth();
   const router = useRouter();
 
   const getErrorMessage = (backendError) => {
     const errorMap = {
       phonenumber_or_password_invalid: "Hisob ma'lumotlari noto'g'ri",
-      phone_number_required: "Telefon raqam kiritish shart",
-      password_required: "Parol kiritish shart",
-      network_error: "Tarmoq xatosi",
-      server_error: "Server xatosi",
+      phone_number_required: 'Telefon raqam kiritish shart',
+      password_required: 'Parol kiritish shart',
+      network_error: 'Tarmoq xatosi',
+      server_error: 'Server xatosi',
     };
 
     return errorMap[backendError] || backendError;
   };
 
+  function handleChange(e, index) {
+    const value = e.target.value.replace(/\D/, '');
+    if (!value) return;
+
+    const next = [...code];
+    next[index] = value;
+    setCode(next);
+
+    if (index < 5) {
+      e.target.nextSibling?.focus();
+    }
+  }
+
+  function handleKeyDown(e, index) {
+    if (e.key !== 'Backspace') return;
+
+    e.preventDefault();
+
+    const next = [...code];
+
+    if (next[index]) {
+      next[index] = '';
+      setCode(next);
+    } else if (index > 0) {
+      next[index - 1] = '';
+      setCode(next);
+      e.target.previousSibling?.focus();
+    }
+  }
+
+  function handlePaste(e) {
+    e.preventDefault();
+    const pasted = e.clipboardData.getData('text').slice(0, 6);
+
+    if (!/^\d+$/.test(pasted)) return;
+
+    setCode(pasted.split(''));
+  }
+
   useEffect(() => {
     if (isAuthenticated) {
-      router.push("/dashboard");
+      router.push('/courses');
     }
   }, [isAuthenticated, router]);
 
-  const handlePhoneChange = (e) => {
-    const value = e.target.value;
-    // Allow numbers, plus sign, and spaces
-    if (/^[\d+\s]*$/.test(value) || value === "") {
-      setPhonenumber(value);
-      setPhoneError("");
-    }
-  };
-
-  const handlePasswordChange = (e) => {
-    setPassword(e.target.value);
-    setPasswordError("");
-  };
-
   const handleLogin = async (e) => {
     e.preventDefault();
-    setPhoneError("");
-    setPasswordError("");
+    setCodeError('');
 
-    let hasError = false;
+    const otp = code.join('');
 
-    // Basic validation
-    if (!phonenumber) {
-      setPhoneError("Phone number is required");
-      hasError = true;
-    }
-
-    if (!password) {
-      setPasswordError("Password is required");
-      hasError = true;
-    }
-
-    if (hasError) {
+    if (otp.length !== 6) {
+      setCodeError('6 xonali kodni to‘liq kiriting');
       return;
     }
 
     try {
-      // Format phone number to match API requirements
-      let formattedPhone = phonenumber.trim();
-
-      // If user enters without +998, add it
-      if (!formattedPhone.startsWith("+")) {
-        formattedPhone = `+998${formattedPhone}`;
-      }
-
-      formattedPhone = formattedPhone.replace(/\s/g, "");
-
-      await login(formattedPhone, password);
+      await login({ otp: otp });
     } catch (err) {
-      console.error("Login failed:", err);
+      console.error('Login failed:', err);
     }
   };
 
@@ -91,45 +93,48 @@ export default function Login() {
         <div className={styles.welcome}>
           <Image
             className={styles.logo}
-            src={logo || "/placeholder.svg"}
-            alt="Logo"
-            width={80}
-            height={80}
+            src={logo || '/placeholder.svg'}
+            alt='Logo'
           />
-          <h1>Welcome back</h1>
-          <p>Great to have you back, let's get back to our studies.</p>
+          <h1>Kodni kiriting</h1>
           <p className={styles.notFound}>{getErrorMessage(error)}</p>
         </div>
-        <form id="loginForm" className={styles.form} onSubmit={handleLogin}>
-          <div className={styles.inputText}>Phone number</div>
-          <div className={styles.formInput}>
-            <input
-              type="tel"
-              placeholder="901234567"
-              value={phonenumber}
-              onChange={handlePhoneChange}
-              disabled={isLoading}
-              className={phoneError ? styles.errorBorderRed : styles.input}
-              name="Telefon raqam"
-            />
-            {phoneError && <p className={styles.error}>{phoneError}</p>}
+        <form id='loginForm' className={styles.form} onSubmit={handleLogin}>
+          <label className={styles.inputText}>
+            <a
+              href='https://t.me/zehnim_bot'
+              target='_blank'
+              style={{
+                color: 'blue',
+                fontSize: 18,
+                textDecoration: 'none',
+                marginRight: 5,
+                cursor: 'pointer',
+              }}
+            >
+              @zehnim_bot
+            </a>
+            telegram botiga kiring va 1 daqiqalik kodingizni oling
+          </label>
+
+          <div className={styles.otp}>
+            {code.map((digit, i) => (
+              <input
+                key={i}
+                value={digit}
+                inputMode='numeric'
+                maxLength={1}
+                className={styles.otpInput}
+                onChange={(e) => handleChange(e, i)}
+                onKeyDown={(e) => handleKeyDown(e, i)}
+                onPaste={handlePaste}
+              />
+            ))}
           </div>
-          <div className={styles.inputText}>Password</div>
-          <div className={styles.formInput}>
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={handlePasswordChange}
-              disabled={isLoading}
-              className={passwordError ? styles.errorBorderRed : styles.input}
-              name="Parol"
-            />
-            {passwordError && <p className={styles.error}>{passwordError}</p>}
-          </div>
+
           <div className={styles.loginButton}>
-            <button type="submit" disabled={isLoading}>
-              {isLoading ? "Logging in..." : "Log in"}
+            <button type='submit' disabled={isLoading}>
+              {isLoading ? 'Logging in...' : 'Log in'}
             </button>
           </div>
         </form>

@@ -4,6 +4,7 @@
   justify-content: center;
   height: 100vh;
 }
+
 .login {
   display: flex;
   flex-direction: column;
@@ -13,11 +14,13 @@
   padding: 1.5rem;
   border-radius: 4px;
   background-color: #FFFFFF;
+  width: 400px;
 }
 
 .logo {
-  width: 34px;
-  height: 45px;
+  width: 50px;
+  height: 65px;
+  margin-bottom: 20px;
 }
 
 .welcome {
@@ -25,7 +28,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-bottom: 40px;
+  margin-bottom: 20px;
 }
 
 .text {
@@ -61,6 +64,7 @@
 .formInput {
   margin: 20px 0;
 }
+
 .showpass {
   position: absolute;
   top: 496px;
@@ -68,7 +72,6 @@
 }
 
 .loginButton {
-  width: 460px;
   margin-top: 20px;
 }
 
@@ -84,54 +87,79 @@
 }
 
 .passwordContainer {
-  position: relative; /* Ensure the error message is positioned relative to this container */
+  position: relative;
+  /* Ensure the error message is positioned relative to this container */
 }
 
 .error {
   color: red;
-  font-size: 12px; /* Smaller font size */
+  font-size: 12px;
+  /* Smaller font size */
   padding-top: 2px;
 }
+
 .errorBorderRed {
   border: 1px solid red !important;
 }
+
 .notFound {
   color: red;
   font-size: 14px;
   margin-top: 20px;
   text-align: center;
 }
+
 .inputText {
-  color: rgb(175, 169, 169);
+  color: black;
   align-items: center;
-  margin-bottom: -10px;
+  font-weight: 500;
 }
 
+.otp {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 40px;
+}
 
+.otp-input {
+  width: 48px;
+  height: 56px;
+  font-size: 24px;
+  text-align: center;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
 
 @media (max-width: 400px) {
   .form {
     width: 300px;
   }
+
   .form input {
     width: 300px;
     align-items: center;
   }
+
   .loginButton {
     width: 320px;
   }
+
   .welcome p {
     text-align: center;
   }
 }
+
 @media (max-width: 640px) {
   .form {
     width: 300px;
   }
+
   .form input {
     width: 300px;
     align-items: center;
   }
+
   .loginButton {
     width: 320px;
   }

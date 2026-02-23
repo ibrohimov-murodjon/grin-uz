@@ -1,0 +1,135 @@
+/* PAGE */
+.account {
+    min-height: 100vh;
+    background: #f7f8fa;
+    padding: 32px 0;
+}
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* TITLE */
+.container h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+/* BALANCE */
+.balanceCard {
+    background: #57bbf8;
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.label {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.balanceCard h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+/* TRANSACTIONS WRAPPER */
+.transactions {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.transactions h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* TRANSACTION ITEM */
+.transactionItem {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.transactionItem:last-child {
+    border-bottom: none;
+}
+
+/* LEFT SIDE */
+.txTitle {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.txMeta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.txDate {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 2px;
+}
+
+/* RIGHT SIDE */
+.income {
+    color: #16a34a;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.expense {
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.txBalance {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+/* VIEW ALL */
+.viewAll {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #f1f5f9;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.viewAll:hover {
+    background: #e2e8f0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+    .balanceCard h2 {
+        font-size: 28px;
+    }
+
+    .container h1 {
+        font-size: 22px;
+    }
+
+    .transactionItem {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

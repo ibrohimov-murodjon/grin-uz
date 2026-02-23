@@ -1,0 +1,129 @@
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.courseDetail {
+    width: 40%;
+}
+
+.courseModules {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.detail {
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 10px;
+}
+
+.courseDesc {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.courseDesc h2,
+.moduleTitle {
+    font-weight: 700;
+}
+
+.coursePrice p {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.coursePrice span {
+    text-decoration: line-through;
+    font-size: 15px;
+    color: #828894;
+}
+
+.courseHeading {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.coursePrice {
+    background-color: #F1F5F9;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.courseModule {
+    background-color: #fff;
+    border: 1px #E2E8F0 solid;
+}
+
+.moduleTitle {
+    background-color: #F1F5F9;
+    padding: 10px 20px;
+    font-size: 20px;
+}
+
+.moduleLessons {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.moduleLesson {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+}
+
+.buynow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    justify-content: space-evenly;
+    margin-top: 20px;
+    background-color: #0F172A;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.buynow button {
+    width: 70px;
+    border: 0;
+    height: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.buynow div {
+    display: flex;
+    gap: 5px;
+}
+
+.moduleLesson:hover {
+    background-color: #F1F5F9;
+    transition: all ease-in-out 0.2s;
+    cursor: pointer;
+}
+
+.lessonIcon {
+    color: #fff;
+    border-radius: 5px;
+    height: 30px;
+    width: 30px;
+    padding: 8px;
+    background-color: black;
+}

@@ -1,31 +1,22 @@
-"use client";
-import styles from "../../styles/courses.module.css";
-import beginner from "../../public/courses/beginner.jpg";
-import { useTranslation } from "react-i18next";
-import { useQuery } from "@tanstack/react-query";
-import { getAllCourses, getCoursesOfStudent } from "../api/courses";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import slugify from "@/utils/slugify";
-import { useAuth } from "../context/auth-context";
+'use client';
+import styles from '../../styles/courses.module.css';
+import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
+import { getAllCourses } from '../api/courses';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 export default function Courses() {
-  const { user } = useAuth();
   const { t } = useTranslation();
   const router = useRouter();
-
-  const isAdmin = user?.role === "admin";
-  const queryKey = isAdmin ? ["allCourses"] : ["studentCourses"];
-  const queryFn = isAdmin ? getCoursesOfStudent : getAllCourses;
 
   const {
     data: allCourses,
     isLoading,
     error,
-    refetch,
   } = useQuery({
-    queryKey,
-    queryFn,
+    queryKey: ['allCourses'],
+    queryFn: getAllCourses,
     retry: 2,
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
@@ -33,32 +24,60 @@ export default function Courses() {
 
   const courses = allCourses?.data || [];
 
+  if (isLoading) {
+    return (
+      <div className={styles.courses}>
+        <div className={styles.container}>
+          <h1>{t('courses.title')}</h1>
+          <p>Yuklanmoqda...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className={styles.courses}>
+        <div className={styles.container}>
+          <h1>{t('courses.title')}</h1>
+          <div style={{ padding: '2rem', textAlign: 'center' }}>
+            <h2>Xatolik yuz berdi</h2>
+            <p>Kurslarni yuklashda muammo bo'ldi. Iltimos, qayta urinib ko'ring.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.courses}>
       <div className={styles.container}>
-        <h1>{t("courses.title")}</h1>
+        <h1>{t('courses.title')}</h1>
         <div className={styles.cardsContainer}>
-          {courses.map((course, idx) => (
-            <div
-              key={idx}
-              className={styles.card}
-              onClick={() => router.push(`/course/${slugify(course.title)}`)}
-              style={{ cursor: "pointer" }}
-            >
-              <Image
-                className={styles.image}
-                src={`https://api.grin.uz/${course?.poster?.url}`}
-                alt={course.title}
-                width={116}
-                height={106}
-                loading="eager"
-              />
-              <div className={styles.x}>
-                <h2>{course.title}</h2>
-                <p>{course.description}</p>
+          {courses.map((course) => {
+            return (
+              <div
+                key={course.id}
+                className={styles.card}
+                onClick={() => router.push(`/course/${course.id}`)}
+                style={{ cursor: 'pointer' }}
+              >
+                <Image
+                  className={styles.image}
+                  src={`https://api.zehnim.uz/${course?.poster?.url}`}
+                  alt={course.title}
+                  width={116}
+                  height={106}
+                  loading='eager'
+                />
+                <div className={styles.x}>
+                  <h2>{course.title}</h2>
+                  <p>Price: {course.price} so'm</p>
+                  <p>Duration: {course.duration} </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

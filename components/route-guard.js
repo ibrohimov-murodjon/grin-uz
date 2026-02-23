@@ -1,74 +1,44 @@
-"use client";
-import { useEffect, useRef } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import { useAuth } from "../app/context/auth-context";
-import LoadingSpinner from "./loader/LoadingSpinner";
+'use client';
 
-const PUBLIC_ROUTES = ["/login"];
+import { useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useAuth } from '@/app/context/auth-context';
+import LoadingSpinner from './loader/LoadingSpinner';
+
+// Public routes: login talab qilinmaydi (prefix bilan kelgan dynamic routelar ham ruxsat)
+const PUBLIC_ROUTES = ['/', '/courses', '/course', '/login'];
 
 export default function RouteGuard({ children }) {
   const { isAuthenticated, isInitialized, isLoading } = useAuth();
-  const router = useRouter();
   const pathname = usePathname();
-  const previousAuthState = useRef(isAuthenticated);
-  const isNavigating = useRef(false);
+  const router = useRouter();
+
+  const isPublicRoute = PUBLIC_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(route + '/'),
+  );
 
   useEffect(() => {
-    // console.log("RouteGuard check:", {
-    //   pathname,
-    //   isAuthenticated,
-    //   isInitialized,
-    //   isLoading,
-    //   previousAuthState: previousAuthState.current,
-    // });
+    if (!isInitialized || isLoading) return;
 
-    if (!isInitialized) {
-      console.log("Still initializing, waiting...");
-      return;
+    // ❗ faqat protected route bo‘lsa login so‘raymiz
+    if (!isAuthenticated && !isPublicRoute) {
+      router.replace('/login');
     }
+  }, [isAuthenticated, isInitialized, isLoading, pathname]);
 
-    if (isNavigating.current) {
-      console.log("Navigation in progress, skipping redirect check");
-      return;
-    }
-
-    const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
-
-    if (!isAuthenticated && !isPublicRoute && !isLoading) {
-      console.log("User not authenticated, redirecting to login");
-      isNavigating.current = true;
-      router.push("/login");
-      setTimeout(() => {
-        isNavigating.current = false;
-      }, 1000);
-    } else if (isAuthenticated && pathname === "/login" && !isLoading) {
-      console.log(
-        "User authenticated but on login page, redirecting to dashboard"
-      );
-      isNavigating.current = true;
-      router.push("/dashboard");
-      setTimeout(() => {
-        isNavigating.current = false;
-      }, 1000);
-    } else {
-      console.log("Route access allowed");
-    }
-
-    previousAuthState.current = isAuthenticated;
-  }, [isAuthenticated, isInitialized, isLoading, pathname, router]);
-
-  if (!isInitialized) {
-    return (
-      <LoadingSpinner size={60} color="#3b82f6" message="Initializing..." />
-    );
+  if (!isInitialized || isLoading) {
+    return <LoadingSpinner message='Checking session...' />;
   }
 
-  // Allow access if user is authenticated or on public route
-  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
-  if (isAuthenticated || isPublicRoute) {
+  // ❗ public route bo‘lsa — har doim ruxsat
+  if (isPublicRoute) {
     return children;
   }
 
-  // Show loading for unauthenticated users on protected routes
-  return <LoadingSpinner size={60} color="#3b82f6" message="Yuklanmoqda..." />;
+  // ❗ protected route + login yo‘q
+  if (!isAuthenticated) {
+    return <LoadingSpinner message='Redirecting to login...' />;
+  }
+
+  return children;
 }

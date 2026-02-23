@@ -157,11 +157,6 @@ export default function InterCourse() {
 
 
 
-
-
-
-
-
 // "use client";
 
 // import styles from '../../styles/Beginner.module.css';

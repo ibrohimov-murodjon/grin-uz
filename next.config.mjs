@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ["api.grin.uz"],
+    domains: ['api.grin.uz', 'api.zehnim.uz'],
   },
 };
 

@@ -18,31 +18,42 @@
 
 .cardsContainer {
   display: flex;
-  flex-direction: column;
-  gap: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
   margin-top: 20px;
 }
+
 .image {
   border-radius: 6px;
   object-fit: cover;
   object-position: center;
+  height: 200px;
+  width: 100%;
 }
+
 .card {
-  display: flex;
+  width: 350px;
+  min-height: 350px;
   background-color: var(--sidebar-bg);
   text-decoration: none;
   color: inherit;
-  gap: 20px;
   padding: 10px;
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transition: transform 0.2s ease-in-out;
-  align-items: center;
 }
 
 .card:hover {
   transform: scale(1.03);
+}
+
+.card .x {
+  margin-top: 10px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .info p {
@@ -53,6 +64,7 @@
   .courses {
     display: block;
   }
+
   .container {
     padding: 20px;
   }
@@ -64,16 +76,19 @@
     align-items: center;
     justify-content: center;
   }
+
   .card {
     width: 300px;
     display: block;
     text-align: center;
   }
+
   .image {
     width: 100%;
     height: 100%;
   }
 }
+
 @media (max-width: 340px) {
   .card {
     width: 250px;
